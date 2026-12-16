@@ -1,0 +1,1265 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root {
+    --bg: #111210;
+    --panel: #1c1e1a;
+    --input: #171915;
+    --text: #f5f3eb;
+    --muted: #a5a69e;
+    --gold: #d5bd85;
+    --yellow: #f4ce46;
+    --border: #34362f;
+    --green: #8cba9b;
+    --red: #e28b8b;
+}
+
+
+/* RESET */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Be Vietnam Pro", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: .2s;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+button:focus-visible {
+    outline: 2px solid var(--yellow);
+    outline-offset: 3px;
+}
+
+svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.muted {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* HEADER */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 5%;
+    background: rgba(17, 18, 16, .96);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border);
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--yellow);
+    color: #111210;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.brand strong {
+    display: block;
+    font-size: 16px;
+    letter-spacing: 1.5px;
+}
+
+.brand small {
+    display: block;
+    color: var(--gold);
+    font-size: 10px;
+    letter-spacing: 3px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+nav button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+nav button:hover,
+nav button.active {
+    background: var(--panel);
+    color: var(--gold);
+    border-color: var(--border);
+}
+
+#logout:hover {
+    color: var(--red);
+}
+
+
+/* NOI DUNG */
+
+main {
+    max-width: 1600px;
+    min-height: 80vh;
+    margin: auto;
+    padding: 35px 5%;
+}
+
+.page {
+    animation: pageIn .35s ease;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* HERO */
+
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 430px;
+    padding: 55px;
+    border: 1px solid var(--border);
+    border-radius: 25px;
+    overflow: hidden;
+    background: linear-gradient( 90deg, rgba(10, 10, 10, .95), rgba(10, 10, 10, .25)), url('/images/power.jpg') center / cover, #262820;
+}
+
+.hero h1 {
+    max-width: 650px;
+    margin: 18px 0;
+    font-size: clamp(45px, 6vw, 85px);
+    line-height: 1.05;
+    letter-spacing: -4px;
+}
+
+.hero h1 span {
+    color: var(--yellow);
+}
+
+.hero p {
+    color: #deded5;
+    max-width: 500px;
+}
+
+.hero .primary {
+    margin-top: 20px;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+
+/* BUTTON */
+
+.primary,
+.secondary,
+.danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.primary {
+    border: 1px solid var(--yellow);
+    background: var(--yellow);
+    color: #111210;
+}
+
+.primary:hover:not(:disabled) {
+    background: #ffe17a;
+    border-color: #ffe17a;
+    transform: translateY(-2px);
+}
+
+.secondary {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+}
+
+.secondary:hover:not(:disabled) {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+.danger {
+    border: 1px solid var(--red);
+    background: transparent;
+    color: var(--red);
+}
+
+.danger:hover:not(:disabled) {
+    background: rgba(226, 139, 139, .1);
+}
+
+
+/* TIEU DE */
+
+.heading {
+    margin: 40px 0 20px;
+}
+
+.heading h2 {
+    margin: 8px 0;
+    font-size: 32px;
+    letter-spacing: -1px;
+}
+
+
+/* TIM KIEM */
+
+.toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+input,
+select {
+    padding: 13px 16px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--text);
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: var(--gold);
+}
+
+input::placeholder {
+    color: var(--muted);
+}
+
+.toolbar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+
+/* DANH SACH SU KIEN */
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    margin-top: 25px;
+}
+
+.event-card,
+.ticket-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--panel);
+    transition: .25s;
+}
+
+.event-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+.poster {
+    position: relative;
+    height: 290px;
+    overflow: hidden;
+    background: #292b24;
+}
+
+.poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+}
+
+.event-card:hover .poster img {
+    transform: scale(1.04);
+}
+
+.poster::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient( transparent 45%, rgba(0, 0, 0, .8));
+}
+
+.poster-label {
+    position: absolute;
+    left: 18px;
+    bottom: 16px;
+    z-index: 1;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.poster-status {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    padding: 7px 12px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    border-radius: 20px;
+    background: rgba(17, 18, 16, .85);
+    color: #f5f3eb;
+    font-size: 10px;
+    backdrop-filter: blur(10px);
+}
+
+.card-body {
+    padding: 22px;
+}
+
+.card-body h3 {
+    margin: 14px 0;
+    font-size: 24px;
+    letter-spacing: -.6px;
+}
+
+.card-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.badge {
+    display: inline-block;
+    padding: 5px 11px;
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.category-badge {
+    border-color: var(--border);
+    color: var(--muted);
+}
+
+.badge.valid {
+    color: var(--green);
+    border-color: var(--green);
+}
+
+.badge.used {
+    color: var(--gold);
+    border-color: var(--gold);
+}
+
+.badge.cancelled {
+    color: var(--red);
+    border-color: var(--red);
+}
+
+.meta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.meta svg {
+    color: var(--gold);
+    width: 17px;
+    height: 17px;
+}
+
+.price {
+    margin: 16px 0;
+    color: var(--gold);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.price small {
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 400;
+}
+
+.actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.actions button {
+    flex: 1;
+}
+
+.progress {
+    height: 6px;
+    margin: 18px 0 8px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--border);
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    border-radius: 10px;
+    background: var(--gold);
+}
+
+.stock-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.stock {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* ======================================
+   X-BOOKING PREMIUM
+   KHUNG MUA VE KICH THUOC LON
+====================================== */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: rgba(0, 0, 0, .82);
+    backdrop-filter: blur(14px);
+}
+
+.modal-card {
+    position: relative;
+    width: min(1100px, 100%);
+    max-width: 1100px;
+    max-height: 94vh;
+    max-height: 94dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 42px;
+    border: 1px solid #45473d;
+    border-radius: 26px;
+    background: var(--panel);
+    box-shadow: 0 30px 100px rgba(0, 0, 0, .6);
+    animation: modalIn .25s ease;
+}
+
+@keyframes modalIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(.98);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.modal-card::-webkit-scrollbar {
+    width: 7px;
+}
+
+.modal-card::-webkit-scrollbar-thumb {
+    background: #55574b;
+    border-radius: 20px;
+}
+
+.modal-card::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+
+/* NUT DONG */
+
+.close,
+#closeModal {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 10;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: #111210;
+    color: var(--text);
+    font-size: 28px;
+    line-height: 1;
+}
+
+.close:hover,
+#closeModal:hover {
+    background: var(--red);
+    color: #111210;
+}
+
+#closeModal svg {
+    width: 23px;
+    height: 23px;
+}
+
+
+/* BO CUC HAI COT */
+
+#detailContent:has(.booking-box) {
+    display: grid;
+    grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+    column-gap: 38px;
+    row-gap: 10px;
+    align-items: start;
+}
+
+#detailContent:has(.booking-box)>* {
+    grid-column: 2;
+    min-width: 0;
+}
+
+#detailContent:has(.booking-box)>.detail-poster {
+    grid-column: 1;
+    grid-row: 1 / span 8;
+    position: sticky;
+    top: 0;
+    align-self: stretch;
+    height: auto;
+    min-height: 480px;
+    margin: 0;
+}
+
+.detail-poster {
+    position: relative;
+    overflow: hidden;
+    border-radius: 18px;
+    background: var(--input);
+}
+
+.detail-poster img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+}
+
+.detail-poster::after {
+    content: 'EVENTPASS X / LUXE REBEL';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 60px 25px 25px;
+    background: linear-gradient( transparent, rgba(0, 0, 0, .85));
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    pointer-events: none;
+}
+
+#detailContent>.eyebrow {
+    margin-top: 8px;
+}
+
+.detail-title {
+    margin: 0;
+    font-size: clamp(30px, 3vw, 44px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    overflow-wrap: anywhere;
+}
+
+#detailContent>.badge {
+    justify-self: start;
+    padding: 6px 14px;
+    font-size: 11px;
+}
+
+#detailContent>.meta,
+#detailContent>.stock {
+    margin: 3px 0;
+}
+
+.description {
+    margin: 4px 0;
+    color: #cecec5;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+
+/* KHUNG DAT VE */
+
+.booking-box {
+    margin-top: 12px;
+    padding: 24px;
+    border: 1px solid #45473d;
+    border-radius: 18px;
+    background: var(--input);
+}
+
+.booking-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.booking-row .muted {
+    font-size: 13px;
+}
+
+.booking-row .price {
+    margin: 8px 0 0;
+    font-size: 30px;
+}
+
+
+/* NUT CONG TRU LON */
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.quantity-control button {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    padding: 0;
+    border: 1px solid #55574b;
+    border-radius: 12px;
+    background: var(--panel);
+    color: var(--gold);
+    font-size: 28px;
+    font-weight: 700;
+}
+
+.quantity-control button svg {
+    width: 26px;
+    height: 26px;
+}
+
+.quantity-control button:hover:not(:disabled) {
+    background: var(--yellow);
+    color: #111210;
+    border-color: var(--yellow);
+}
+
+.quantity-control button:active:not(:disabled) {
+    transform: scale(.93);
+}
+
+.quantity-control button:disabled {
+    opacity: .3;
+    cursor: not-allowed;
+}
+
+.quantity-control input {
+    width: 64px;
+    height: 52px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--bg);
+    color: var(--text);
+    text-align: center;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 26px;
+    font-weight: 700;
+    appearance: textfield;
+}
+
+.quantity-control input::-webkit-inner-spin-button,
+.quantity-control input::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+/* TONG TIEN */
+
+.booking-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+}
+
+.booking-total span {
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.booking-total strong {
+    color: var(--yellow);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+#remainingAfter {
+    margin: 8px 0;
+    font-size: 12px;
+    color: var(--green);
+}
+
+.booking-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.booking-note svg {
+    color: var(--gold);
+}
+
+
+/* NUT XAC NHAN DAT VE */
+
+.booking-button {
+    width: 100%;
+    min-height: 60px;
+    margin-top: 20px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+#confirmBooking {
+    background: var(--yellow);
+    color: #111210;
+    box-shadow: 0 8px 25px rgba(244, 206, 70, .12);
+}
+
+#confirmBooking:hover:not(:disabled) {
+    background: #ffe17a;
+    box-shadow: 0 8px 30px rgba(244, 206, 70, .25);
+}
+
+#confirmBooking svg {
+    width: 23px;
+    height: 23px;
+}
+
+.payment-note {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+
+/* THONG KE VE CA NHAN */
+
+.ticket-stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.stat-box {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--panel);
+}
+
+.stat-box svg {
+    width: 25px;
+    height: 25px;
+    color: var(--gold);
+}
+
+.stat-box span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.stat-box strong {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 25px;
+    overflow-wrap: anywhere;
+}
+
+
+/* VE DIEN TU */
+
+.ticket-poster {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+    background: var(--input);
+}
+
+.ticket-poster img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ticket-brand {
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+    padding: 8px 12px;
+    border-radius: 8px;
+    background: rgba(17, 18, 16, .85);
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.ticket-body {
+    padding: 22px;
+}
+
+.ticket-body h2 {
+    font-size: 23px;
+}
+
+.ticket-info {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.ticket-info span,
+.ticket-info strong {
+    display: block;
+}
+
+.ticket-info strong {
+    margin-top: 6px;
+    font-size: 15px;
+}
+
+.ticket-divider {
+    margin: 22px 0;
+    border-top: 2px dashed var(--border);
+}
+
+.ticket-code {
+    color: var(--gold);
+    font-size: 12px;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+
+/* QR CODE */
+
+.modal-card:has(.qr-header) {
+    max-width: 560px;
+    padding: 35px;
+}
+
+.qr-header {
+    padding-top: 20px;
+    text-align: center;
+}
+
+.qr {
+    width: fit-content;
+    max-width: 100%;
+    padding: 20px;
+    margin: 25px auto;
+    border-radius: 13px;
+    background: white;
+}
+
+.qr img,
+.qr canvas {
+    max-width: 100%;
+}
+
+.qr-note {
+    text-align: center;
+}
+
+
+/* TAI KHOAN */
+
+.profile-card {
+    max-width: 500px;
+    margin: 30px auto;
+    padding: 40px;
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    background: var(--panel);
+    text-align: center;
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 90px;
+    height: 90px;
+    margin: auto;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: #111210;
+}
+
+.avatar svg {
+    width: 40px;
+    height: 40px;
+}
+
+.profile-card p {
+    color: var(--muted);
+}
+
+.profile-card button {
+    display: block;
+    margin: 30px auto 0;
+}
+
+
+/* TRANG THAI TRONG */
+
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 55px 20px;
+    border: 1px dashed var(--border);
+    border-radius: 18px;
+    background: var(--panel);
+    text-align: center;
+}
+
+.empty-state>svg {
+    width: 45px;
+    height: 45px;
+    color: var(--gold);
+}
+
+.empty-state p {
+    color: var(--muted);
+}
+
+
+/* THONG BAO */
+
+.toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 200;
+    max-width: calc(100% - 50px);
+    padding: 17px 25px;
+    border: 1px solid var(--green);
+    border-radius: 12px;
+    background: var(--panel);
+    color: var(--green);
+    font-size: 13px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, .3);
+}
+
+.toast.error {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+
+/* FOOTER */
+
+footer {
+    padding: 25px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+
+/* RESPONSIVE */
+
+@media (max-width: 1200px) {
+    .event-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .ticket-stats {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+    .modal-card {
+        padding: 35px;
+    }
+    #detailContent:has(.booking-box) {
+        column-gap: 25px;
+    }
+    .booking-box {
+        padding: 20px;
+    }
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .modal-card {
+        width: 100%;
+        max-width: 800px;
+        padding: 30px;
+    }
+    #detailContent:has(.booking-box) {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    #detailContent:has(.booking-box)>* {
+        grid-column: 1;
+        grid-row: auto;
+    }
+    #detailContent:has(.booking-box)>.detail-poster {
+        position: relative;
+        grid-column: 1;
+        grid-row: auto;
+        height: 340px;
+        min-height: 0;
+    }
+    .booking-box {
+        padding: 25px;
+    }
+}
+
+
+/* DIEN THOAI */
+
+@media (max-width: 750px) {
+    .header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 15px;
+    }
+    nav {
+        justify-content: center;
+    }
+    nav button {
+        font-size: 11px;
+        padding: 8px;
+    }
+    nav button svg {
+        width: 15px;
+        height: 15px;
+    }
+    main {
+        padding: 20px 4%;
+    }
+    .hero {
+        min-height: 350px;
+        padding: 25px;
+    }
+    .hero h1 {
+        font-size: 48px;
+        letter-spacing: -2px;
+    }
+    .event-grid {
+        grid-template-columns: 1fr;
+    }
+    .toolbar>* {
+        width: 100%;
+    }
+    .ticket-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .modal {
+        padding: 10px;
+    }
+    .modal-card {
+        width: 100%;
+        max-height: 96vh;
+        max-height: 96dvh;
+        padding: 22px;
+        border-radius: 18px;
+    }
+    #detailContent:has(.booking-box)>.detail-poster {
+        height: 270px;
+    }
+    .detail-title {
+        font-size: 32px;
+    }
+    .booking-box {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 450px) {
+    .modal-card {
+        padding: 16px;
+    }
+    .booking-box {
+        padding: 15px;
+    }
+    .booking-row {
+        gap: 15px;
+    }
+    .booking-total strong {
+        font-size: 29px;
+    }
+    .quantity-control {
+        gap: 8px;
+    }
+    .quantity-control button {
+        width: 46px;
+        height: 48px;
+    }
+    .quantity-control input {
+        width: 55px;
+        height: 48px;
+    }
+    .booking-button {
+        min-height: 56px;
+        font-size: 14px;
+    }
+    .detail-title {
+        font-size: 28px;
+    }
+    #detailContent:has(.booking-box)>.detail-poster {
+        height: 230px;
+    }
+    .stat-box {
+        padding: 15px;
+    }
+    .stat-box strong {
+        font-size: 21px;
+    }
+    .hero h1 {
+        font-size: 40px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

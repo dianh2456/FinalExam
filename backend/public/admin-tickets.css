@@ -1,0 +1,306 @@
+body.at-modal-open {
+    overflow: hidden;
+}
+
+.at-manage-button {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 18px;
+    margin-top: 10px;
+    background: #d5bd85;
+    color: #141a14;
+    border: 0;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.at-manage-button:hover {
+    background: #f5e2b3;
+    transform: translateY(-2px);
+}
+
+#adminTicketModal[hidden] {
+    display: none !important;
+}
+
+#adminTicketModal {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 30px;
+    overflow-y: auto;
+    background: rgba(5, 8, 5, 0.85);
+    backdrop-filter: blur(12px);
+    color: #f5f3eb;
+}
+
+#adminTicketModal * {
+    box-sizing: border-box;
+}
+
+.at-panel {
+    width: 100%;
+    max-width: 1150px;
+    margin: auto;
+    padding: 35px;
+    background: #141a14;
+    border: 1px solid #3d483b;
+    border-radius: 25px;
+    box-shadow: 0 30px 80px #0008;
+}
+
+.at-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.at-brand {
+    color: #d5bd85;
+    font-size: 13px;
+    letter-spacing: 3px;
+    font-weight: 800;
+}
+
+.at-header h1 {
+    margin: 12px 0;
+    color: #f5f3eb;
+    font-size: 36px;
+}
+
+.at-header p {
+    color: #d5bd85;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.at-close {
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #53604e;
+    background: #252e24;
+    color: #fff;
+    border-radius: 50%;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+#atList {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.at-ticket {
+    padding: 22px;
+    border: 1px solid #3b4839;
+    border-top: 5px solid var(--at-color);
+    border-radius: 18px;
+    background: #20271f;
+    min-width: 0;
+}
+
+.at-ticket-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.at-ticket h2 {
+    margin: 0 0 8px;
+    color: var(--at-color);
+    font-size: 26px;
+    font-weight: 900;
+}
+
+.at-ticket p {
+    margin: 0;
+    color: #b8c0b5;
+    font-size: 14px;
+}
+
+.at-switch {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #c9d6c6;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.at-switch input {
+    width: 20px;
+    height: 20px;
+    accent-color: #d5bd85;
+    cursor: pointer;
+}
+
+.at-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.at-fields label {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #e2e6dd;
+    min-width: 0;
+}
+
+#adminTicketModal .at-fields input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    height: 55px;
+    padding: 12px;
+    border: 1px solid #53604e;
+    border-radius: 10px;
+    background: #111610;
+    color: #f5f3eb;
+    font-size: 19px;
+    font-weight: 700;
+    outline: none;
+    pointer-events: auto;
+    opacity: 1;
+}
+
+#adminTicketModal .at-fields input:focus {
+    border-color: #d5bd85;
+    box-shadow: 0 0 0 3px #d5bd8522;
+}
+
+#adminTicketModal .at-fields input[readonly] {
+    background: #2b3429;
+    color: #aab5a7;
+    cursor: default;
+}
+
+.at-summary {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.at-summary>div {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background: #20271f;
+    border: 1px solid #3d483b;
+    border-radius: 15px;
+}
+
+.at-summary span {
+    color: #b8c0b5;
+    font-size: 14px;
+}
+
+.at-summary strong {
+    color: #d5bd85;
+    font-size: 23px;
+    overflow-wrap: anywhere;
+}
+
+.at-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.at-primary,
+.at-secondary {
+    min-height: 55px;
+    padding: 15px 25px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.at-primary {
+    background: #d5bd85;
+    color: #141a14;
+    border: 0;
+}
+
+.at-secondary {
+    background: #252e24;
+    color: #f5f3eb;
+    border: 1px solid #53604e;
+}
+
+.at-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#atMessage {
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+    line-height: 1.6;
+}
+
+.at-success {
+    color: #b6e5bc;
+    background: #203b26;
+    border: 1px solid #487b50;
+}
+
+.at-error {
+    color: #ffc1c1;
+    background: #402226;
+    border: 1px solid #8b434a;
+}
+
+@media (max-width: 850px) {
+    #atList {
+        grid-template-columns: 1fr;
+    }
+    .at-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    #adminTicketModal {
+        padding: 15px;
+    }
+    .at-panel {
+        padding: 22px;
+    }
+}
+
+@media (max-width: 480px) {
+    .at-header h1 {
+        font-size: 27px;
+    }
+    .at-ticket {
+        padding: 15px;
+    }
+    .at-fields {
+        gap: 10px;
+    }
+    .at-actions {
+        flex-direction: column;
+    }
+    .at-primary,
+    .at-secondary {
+        width: 100%;
+    }
+}

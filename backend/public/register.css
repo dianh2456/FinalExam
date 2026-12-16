@@ -1,0 +1,837 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root {
+    --bg: #10110f;
+    --panel: #1c1e1a;
+    --input: #131510;
+    --text: #fffdf5;
+    --muted: #c2c4ba;
+    --gold: #d5bd85;
+    --yellow: #f4ce46;
+    --border: #484b40;
+    --green: #a5d6b4;
+    --red: #ff9999;
+}
+
+
+/* RESET */
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Be Vietnam Pro", Arial, sans-serif;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+    transition: .2s;
+}
+
+a:hover {
+    color: var(--yellow);
+}
+
+svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+}
+
+h1,
+h2,
+h3 {
+    font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+}
+
+
+/* ====================================
+   BO CUC DANG KY
+==================================== */
+
+.register-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+
+/* ====================================
+   BACKGROUND GRAFFITI RIENG
+==================================== */
+
+.art {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100vh;
+    height: 100dvh;
+    padding: 45px;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient( 180deg, rgba(0, 0, 0, .65) 0%, rgba(0, 0, 0, .05) 25%, rgba(0, 0, 0, .05) 50%, rgba(0, 0, 0, .85) 100%), url('/images/register-bg.png') center center / cover no-repeat, #111210;
+    border-right: 2px solid #55503b;
+}
+
+.art>* {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* HIEU UNG KHUNG ANH */
+
+.art::before {
+    content: '';
+    position: absolute;
+    inset: 15px;
+    z-index: 1;
+    border: 1px solid rgba(244, 206, 70, .3);
+    pointer-events: none;
+}
+
+.art::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient( 135deg, rgba(244, 206, 70, .08), transparent 35%);
+    pointer-events: none;
+}
+
+
+/* NOI DUNG TREN ANH */
+
+.art h1 {
+    max-width: 650px;
+    margin: 20px 0;
+    color: #fffdf5;
+    font-size: clamp(45px, 5vw, 85px);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -3px;
+    text-shadow: 0 4px 25px rgba(0, 0, 0, .9);
+}
+
+.art h1 span {
+    color: var(--yellow);
+}
+
+.art p {
+    max-width: 550px;
+    color: #fffdf5;
+    font-size: 19px;
+    font-weight: 500;
+    text-shadow: 0 3px 15px rgba(0, 0, 0, .9);
+}
+
+.art small {
+    color: var(--gold);
+    font-size: 14px;
+    letter-spacing: 3px;
+}
+
+
+/* ====================================
+   LOGO EVENTPASS X
+==================================== */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo,
+.brand-logo,
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 65px;
+    height: 65px;
+    flex-shrink: 0;
+    border: 2px solid #ffe17a;
+    border-radius: 14px;
+    background: var(--yellow);
+    color: #111210;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 45px;
+    font-weight: 700;
+    transform: rotate(-5deg);
+    box-shadow: 5px 5px 0 #c52e38, 0 10px 30px rgba(0, 0, 0, .3);
+}
+
+.brand strong {
+    display: block;
+    color: #fffdf5;
+    font-size: 23px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-shadow: 0 3px 10px #000;
+}
+
+.brand small {
+    display: block;
+    margin-top: 4px;
+    color: var(--gold);
+    font-size: 13px;
+    letter-spacing: 4px;
+}
+
+
+/* ====================================
+   NEN KHUNG DANG KY
+==================================== */
+
+.form-side {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    min-height: 100vh;
+    padding: 40px;
+    isolation: isolate;
+    overflow: hidden;
+    background: radial-gradient( ellipse at 95% 5%, rgba(244, 206, 70, .18), transparent 40%), radial-gradient( ellipse at 0% 95%, rgba(227, 38, 54, .15), transparent 40%), repeating-linear-gradient( -35deg, transparent 0px, transparent 65px, rgba(255, 255, 255, .025) 66px, transparent 70px), #111210;
+}
+
+
+/* CHU X GRAFFITI */
+
+.form-side::before {
+    content: 'X';
+    position: absolute;
+    top: -150px;
+    right: -90px;
+    z-index: -1;
+    color: transparent;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 650px;
+    font-weight: 800;
+    line-height: 1;
+    -webkit-text-stroke: 3px rgba(244, 206, 70, .18);
+    transform: rotate(-20deg);
+    pointer-events: none;
+}
+
+
+/* HOA CUC TRANG TRI */
+
+.form-side::after {
+    content: '✿';
+    position: absolute;
+    bottom: -100px;
+    left: -80px;
+    z-index: -1;
+    color: rgba(245, 243, 235, .08);
+    font-size: 420px;
+    line-height: 1;
+    transform: rotate(-20deg);
+    pointer-events: none;
+}
+
+
+/* ====================================
+   KHUNG DANG KY LON
+==================================== */
+
+.register-card {
+    position: relative;
+    width: 100%;
+    max-width: 720px;
+    padding: 40px;
+    border: 1px solid #55584b;
+    border-top: 4px solid var(--yellow);
+    border-radius: 24px;
+    background: var(--panel);
+    box-shadow: 0 25px 80px rgba(0, 0, 0, .45), 0 0 50px rgba(244, 206, 70, .05);
+    animation: cardIn .4s ease;
+}
+
+@keyframes cardIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* QUAY LAI DANG NHAP */
+
+.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 44px;
+    margin-bottom: 18px;
+    color: var(--muted);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.back-link:hover {
+    color: var(--yellow);
+}
+
+.back-link svg {
+    width: 22px;
+    height: 22px;
+}
+
+
+/* TIEU DE */
+
+.eyebrow {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--gold);
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+.register-card h1,
+.register-card h2 {
+    margin: 0 0 14px;
+    color: var(--text);
+    font-size: clamp(38px, 3.5vw, 48px);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -1.5px;
+}
+
+.register-card>p {
+    margin: 0 0 22px;
+    color: var(--muted);
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+
+/* ====================================
+   FORM DANG KY
+==================================== */
+
+#registerForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 24px;
+}
+
+.input-group,
+.field,
+.form-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+
+/* CHU NHAN DE DOC */
+
+label {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.input-group label span {
+    color: var(--red);
+}
+
+
+/* O NHAP LIEU */
+
+input:not([type="checkbox"]) {
+    display: block;
+    width: 100%;
+    min-height: 64px;
+    padding: 15px 18px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    background: var(--input);
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 500;
+    outline: none;
+    transition: .25s ease;
+}
+
+input::placeholder {
+    color: #b0b3a7;
+    font-size: 17px;
+    font-weight: 400;
+}
+
+input:hover {
+    border-color: #777b69;
+}
+
+input:focus {
+    border-color: var(--yellow);
+    box-shadow: 0 0 0 4px rgba(244, 206, 70, .1);
+}
+
+input:autofill {
+    color-scheme: dark;
+}
+
+input:-webkit-autofill {
+    -webkit-text-fill-color: var(--text);
+    -webkit-box-shadow: 0 0 0 1000px var(--input) inset;
+}
+
+
+/* ====================================
+   MAT KHAU
+==================================== */
+
+.password-wrap,
+.password-field,
+.password-wrapper,
+.input-wrap {
+    position: relative;
+    width: 100%;
+}
+
+input[type="password"],
+input[name="password"],
+input[name="confirmPassword"],
+#password,
+#confirmPassword {
+    padding-right: 65px;
+}
+
+.eye-button,
+.eye-btn,
+button[data-target] {
+    position: absolute;
+    top: 50%;
+    right: 9px;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: none;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+}
+
+.input-group>button[data-target],
+.field>button[data-target],
+.form-group>button[data-target] {
+    top: auto;
+    bottom: 9px;
+    transform: none;
+}
+
+.eye-button:hover,
+.eye-btn:hover,
+button[data-target]:hover {
+    background: var(--panel);
+    color: var(--yellow);
+}
+
+.eye-button svg,
+.eye-btn svg,
+button[data-target] svg {
+    width: 24px;
+    height: 24px;
+}
+
+
+/* HUONG DAN MAT KHAU */
+
+.input-group small,
+.field small,
+.password-hint {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* DIEU KHOAN */
+
+.terms {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 16px;
+    font-weight: 400;
+}
+
+input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    margin-top: 4px;
+    accent-color: var(--yellow);
+    cursor: pointer;
+}
+
+
+/* ====================================
+   NUT DANG KY
+==================================== */
+
+.submit-button,
+#submitButton,
+#registerForm button[type="submit"] {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 65px;
+    margin-top: 8px;
+    padding: 16px 20px;
+    overflow: hidden;
+    border: 2px solid var(--yellow);
+    border-radius: 13px;
+    background: var(--yellow);
+    color: #111210;
+    font-size: 21px;
+    font-weight: 800;
+    box-shadow: 0 6px 0 #a68b25, 0 12px 30px rgba(244, 206, 70, .15);
+}
+
+.submit-button::after,
+#submitButton::after {
+    content: '';
+    position: absolute;
+    top: -60px;
+    right: -20px;
+    width: 100px;
+    height: 180px;
+    background: rgba(255, 255, 255, .2);
+    transform: rotate(35deg);
+    pointer-events: none;
+}
+
+.submit-button:hover:not(:disabled),
+#submitButton:hover:not(:disabled),
+#registerForm button[type="submit"]:hover:not(:disabled) {
+    background: #ffe17a;
+    border-color: #ffe17a;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 0 #a68b25, 0 15px 35px rgba(244, 206, 70, .2);
+}
+
+.submit-button:active:not(:disabled),
+#submitButton:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #a68b25;
+}
+
+.submit-button svg,
+#submitButton svg {
+    width: 26px;
+    height: 26px;
+}
+
+
+/* ====================================
+   THONG BAO DANG KY
+==================================== */
+
+.message,
+#message {
+    padding: 16px 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--input);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.message:empty,
+#message:empty {
+    display: none;
+}
+
+.message.success,
+#message.success {
+    border-color: var(--green);
+    background: rgba(140, 186, 155, .1);
+    color: var(--green);
+}
+
+.message.error,
+#message.error {
+    border-color: var(--red);
+    background: rgba(226, 139, 139, .1);
+    color: var(--red);
+}
+
+
+/* ====================================
+   LIEN KET DANG NHAP
+==================================== */
+
+.login-link {
+    margin: 25px 0 0;
+    color: var(--muted);
+    font-size: 18px;
+    text-align: center;
+}
+
+.login-link a {
+    display: inline-block;
+    margin-left: 5px;
+    padding: 6px 0;
+    color: var(--yellow);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.login-link a:hover {
+    color: #ffe17a;
+    text-decoration: underline;
+}
+
+
+/* BAO MAT */
+
+.secure-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.secure-note svg {
+    width: 22px;
+    height: 22px;
+    color: var(--green);
+}
+
+
+/* ====================================
+   HO TRO TRUY CAP
+==================================== */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 5px;
+}
+
+::selection {
+    background: var(--yellow);
+    color: #111210;
+}
+
+
+/* THANH CUON */
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #626653;
+    border-radius: 20px;
+}
+
+
+/* ====================================
+   MAY TINH MAN HINH NHO
+==================================== */
+
+@media (max-width: 1400px) {
+    .register-layout {
+        grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    }
+    .art {
+        padding: 35px;
+    }
+    .form-side {
+        padding: 30px;
+    }
+    .register-card {
+        padding: 32px;
+    }
+}
+
+
+/* ====================================
+   TABLET
+==================================== */
+
+@media (max-width: 950px) {
+    .register-layout {
+        grid-template-columns: 1fr;
+    }
+    .art {
+        position: relative;
+        top: auto;
+        height: 480px;
+        min-height: 0;
+        padding: 30px;
+        background-position: center 35%;
+        border-right: none;
+        border-bottom: 2px solid var(--border);
+    }
+    .art h1 {
+        font-size: 55px;
+        letter-spacing: -2px;
+    }
+    .form-side {
+        min-height: auto;
+        padding: 35px 20px;
+    }
+    .register-card {
+        max-width: 720px;
+        padding: 35px;
+    }
+}
+
+
+/* ====================================
+   DIEN THOAI
+==================================== */
+
+@media (max-width: 550px) {
+    body {
+        font-size: 17px;
+    }
+    .art {
+        height: 360px;
+        padding: 22px;
+        background-position: center;
+    }
+    .art::before {
+        inset: 10px;
+    }
+    .art h1 {
+        font-size: 40px;
+        letter-spacing: -2px;
+    }
+    .art p {
+        font-size: 16px;
+    }
+    .logo,
+    .brand-logo,
+    .brand-mark {
+        width: 50px;
+        height: 50px;
+        font-size: 34px;
+    }
+    .brand strong {
+        font-size: 18px;
+    }
+    .brand small {
+        font-size: 11px;
+        letter-spacing: 2px;
+    }
+    .form-side {
+        padding: 22px 12px;
+    }
+    .register-card {
+        padding: 25px 20px;
+        border-radius: 18px;
+    }
+    .register-card h1,
+    .register-card h2 {
+        font-size: 36px;
+    }
+    .register-card>p {
+        font-size: 17px;
+    }
+    label {
+        font-size: 18px;
+    }
+    input:not([type="checkbox"]) {
+        min-height: 62px;
+        padding-left: 15px;
+        font-size: 18px;
+    }
+    input::placeholder {
+        font-size: 16px;
+    }
+    .submit-button,
+    #submitButton {
+        min-height: 65px;
+        font-size: 19px;
+    }
+    .secure-note {
+        font-size: 14px;
+    }
+    .login-link {
+        font-size: 17px;
+    }
+    .form-side::before {
+        font-size: 450px;
+    }
+}
+
+
+/* GIAM CHUYEN DONG */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

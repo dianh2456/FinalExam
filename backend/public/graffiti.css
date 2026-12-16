@@ -1,0 +1,765 @@
+/* EVENTPASS X - LUXE REBEL */
+
+
+/* GRAFFITI PREMIUM INTERFACE */
+
+:root {
+    --graffiti-yellow: #f4ce46;
+    --graffiti-red: #e32636;
+    --graffiti-gold: #d5bd85;
+    --graffiti-white: #fffdf5;
+}
+
+
+/* BACKGROUND GIAO DIEN CHINH */
+
+body:has(#workspace:not([hidden])),
+body:has(#eventList):not(:has(#workspace)) {
+    background-color: #111210;
+    background-image: linear-gradient( rgba(10, 10, 10, .48), rgba(10, 10, 10, .65)), url('/images/main-bg.png');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-size: 18px;
+    line-height: 1.7;
+}
+
+#workspace,
+#workspace>main,
+#workspace>.main,
+#workspace>.main-content,
+#workspace>.main-area,
+#workspace>.workspace-main {
+    background: transparent;
+}
+
+
+/* BO BACKGROUND CU */
+
+body:has(#workspace:not([hidden]))::before,
+body:has(#eventList):not(:has(#workspace))::before {
+    display: none;
+}
+
+
+/* SIDEBAR QUAN TRI */
+
+.sidebar {
+    background: linear-gradient( 180deg, rgba(24, 25, 21, .98), rgba(13, 14, 12, .98));
+    border-right: 2px solid rgba(244, 206, 70, .35);
+    box-shadow: 8px 0 35px rgba(0, 0, 0, .35);
+}
+
+.sidebar button {
+    min-height: 56px;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.sidebar button.active {
+    background: rgba(244, 206, 70, .13);
+    color: #ffe17a;
+    border-color: rgba(244, 206, 70, .35);
+    box-shadow: inset 4px 0 #f4ce46;
+}
+
+.sidebar button:hover {
+    background: rgba(244, 206, 70, .08);
+    color: #f4ce46;
+}
+
+
+/* THANH DIEU HUONG */
+
+.topbar,
+body:has(#eventList):not(:has(#workspace)) header {
+    background: rgba(18, 19, 16, .96);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(244, 206, 70, .3);
+    box-shadow: 0 5px 25px rgba(0, 0, 0, .25);
+}
+
+#pageTitle {
+    font-size: 28px;
+    font-weight: 700;
+}
+
+
+/* BANNER CHINH */
+
+.hero,
+.dashboard-hero {
+    position: relative;
+    isolation: isolate;
+    min-height: 330px;
+    padding: 40px;
+    overflow: hidden;
+    border: 1px solid rgba(244, 206, 70, .4);
+    border-radius: 24px;
+    background: linear-gradient( 90deg, rgba(0, 0, 0, .94), rgba(0, 0, 0, .65) 55%, rgba(0, 0, 0, .25)), url('/images/main-bg.png') center / cover no-repeat;
+    color: #fffdf5;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .4);
+}
+
+.hero::before,
+.hero::after,
+.dashboard-hero::before,
+.dashboard-hero::after {
+    display: none;
+}
+
+.hero h1,
+.hero h2,
+.dashboard-hero h1,
+.dashboard-hero h2 {
+    font-size: clamp(38px, 4.5vw, 65px);
+    font-weight: 800;
+    color: #fffdf5;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, .9);
+}
+
+.hero p,
+.dashboard-hero p {
+    font-size: 19px;
+    color: #f5f3eb;
+    line-height: 1.8;
+}
+
+
+/* CAC KHUNG THONG KE */
+
+.stat,
+.stat-card,
+.stat-box,
+.kpi-card {
+    background: rgba(24, 26, 21, .97);
+    border: 1px solid rgba(213, 189, 133, .35);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .25);
+    transition: .25s ease;
+}
+
+.stat:hover,
+.stat-card:hover,
+.stat-box:hover,
+.kpi-card:hover {
+    border-color: #f4ce46;
+    transform: translateY(-3px);
+}
+
+.stat-card span,
+.stat span,
+.stat-box span,
+.kpi-card span {
+    font-size: 17px;
+    color: #d1d3c9;
+}
+
+#totalEvents,
+#totalTickets,
+#totalCustomers,
+#totalUsed,
+#totalRevenue {
+    font-size: 42px;
+    font-weight: 800;
+    color: #fffdf5;
+}
+
+
+/* CAC KHUNG NOI DUNG */
+
+.panel,
+.chart-card,
+.chart-panel,
+.table-card,
+.form-card,
+.account-card,
+.profile-card,
+.checkin-card,
+.ticket-card {
+    background: rgba(24, 26, 21, .97);
+    border: 1px solid rgba(213, 189, 133, .3);
+    border-radius: 20px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .3);
+}
+
+
+/* TIEU DE NOI DUNG */
+
+.page h2 {
+    font-size: 32px;
+    font-weight: 700;
+}
+
+.page h3 {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+
+/* DANH SACH SU KIEN */
+
+.event-grid,
+#eventList,
+#featured {
+    gap: 25px;
+}
+
+.event-card {
+    background: rgba(24, 26, 21, .98);
+    border: 1px solid rgba(213, 189, 133, .35);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, .35);
+    transition: .3s ease;
+}
+
+.event-card:hover {
+    border-color: #f4ce46;
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, .45), 0 0 18px rgba(244, 206, 70, .1);
+}
+
+.event-body {
+    padding: 24px;
+}
+
+.event-card h3 {
+    font-size: 26px;
+    line-height: 1.35;
+}
+
+.event-card p,
+.event-description,
+.event-meta,
+.description {
+    font-size: 17px;
+    line-height: 1.75;
+}
+
+.event-meta svg {
+    width: 21px;
+    height: 21px;
+    color: #d5bd85;
+}
+
+
+/* GIA VE */
+
+.price,
+.event-price {
+    font-size: 30px;
+    font-weight: 800;
+    color: #f4ce46;
+}
+
+.music-label {
+    font-size: 15px;
+}
+
+.badge,
+.status,
+.status-pill,
+.tier,
+.tier-badge,
+.pill {
+    font-size: 14px;
+    padding: 7px 13px;
+}
+
+
+/* NUT BAM LON */
+
+#workspace .btn,
+#workspace .primary,
+#workspace .secondary,
+body:has(#eventList):not(:has(#workspace)) .primary,
+body:has(#eventList):not(:has(#workspace)) .secondary {
+    min-height: 54px;
+    padding: 13px 20px;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 12px;
+}
+
+.btn.primary,
+.primary {
+    background: #f4ce46;
+    border-color: #f4ce46;
+    color: #111210;
+    box-shadow: 0 4px 0 #a68b25;
+}
+
+.btn.primary:hover:not(:disabled),
+.primary:hover:not(:disabled) {
+    background: #ffe17a;
+    border-color: #ffe17a;
+    transform: translateY(-2px);
+}
+
+.btn.primary:active:not(:disabled),
+.primary:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #a68b25;
+}
+
+
+/* O NHAP LIEU */
+
+#workspace input,
+#workspace select,
+#workspace textarea,
+body:has(#eventList):not(:has(#workspace)) input,
+body:has(#eventList):not(:has(#workspace)) select {
+    min-height: 56px;
+    font-size: 18px;
+    border: 1px solid #55584b;
+    border-radius: 12px;
+    background: #151711;
+    color: #fffdf5;
+}
+
+#workspace input:focus,
+#workspace select:focus,
+#workspace textarea:focus {
+    border-color: #f4ce46;
+    box-shadow: 0 0 0 3px rgba(244, 206, 70, .12);
+}
+
+
+/* KHUNG TAO SU KIEN */
+
+#eventForm,
+#checkinForm {
+    background: rgba(24, 26, 21, .98);
+    border: 1px solid rgba(213, 189, 133, .4);
+    border-radius: 20px;
+}
+
+#workspace label {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+
+/* BANG KHACH THAM DU */
+
+table {
+    background: rgba(24, 26, 21, .98);
+    font-size: 17px;
+}
+
+th {
+    background: #25271e;
+    color: #f4ce46;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+td {
+    padding: 18px;
+    font-size: 16px;
+}
+
+tbody tr:hover {
+    background: rgba(244, 206, 70, .06);
+}
+
+
+/* KHUNG MUA VE KICH THUOC LON */
+
+#detailModal:not([hidden]) {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: rgba(0, 0, 0, .85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    overflow-y: auto;
+}
+
+#detailModal .modal-card,
+#detailModal .modal-content,
+#detailModal .modal-box,
+#detailModal .modal-panel,
+#detailModal>div {
+    position: relative;
+    width: 100%;
+    max-width: 950px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    margin: auto;
+    padding: 35px;
+    overflow-y: auto;
+    background: #1c1e1a;
+    border: 2px solid rgba(244, 206, 70, .5);
+    border-radius: 24px;
+    box-shadow: 0 25px 100px rgba(0, 0, 0, .65);
+}
+
+#detailContent {
+    font-size: 19px;
+    line-height: 1.8;
+}
+
+#detailContent h2 {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+#detailContent p {
+    font-size: 18px;
+    color: #d5d7cc;
+}
+
+#closeModal {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    float: right;
+    width: 48px;
+    height: 48px;
+    border: 1px solid #55584b;
+    border-radius: 12px;
+    background: #25271e;
+    color: #fffdf5;
+    cursor: pointer;
+}
+
+#closeModal:hover {
+    background: #e32636;
+    color: #fff;
+}
+
+
+/* KHUNG CHON SO LUONG VE */
+
+.booking-box {
+    margin-top: 25px;
+    padding: 30px;
+    background: #131510;
+    border: 1px solid #55584b;
+    border-radius: 18px;
+}
+
+.booking-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.quantity-control {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.quantity-control button,
+#minusQuantity,
+#plusQuantity {
+    display: grid;
+    place-items: center;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    border: 1px solid #d5bd85;
+    border-radius: 12px;
+    background: #25271e;
+    color: #f4ce46;
+    font-size: 32px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.quantity-control button:hover:not(:disabled) {
+    background: #f4ce46;
+    color: #111210;
+}
+
+.quantity-control button:disabled {
+    opacity: .35;
+    cursor: not-allowed;
+}
+
+#ticketQuantity {
+    width: 80px;
+    height: 60px;
+    padding: 0;
+    text-align: center;
+    font-size: 25px;
+    font-weight: 800;
+    background: #1c1e1a;
+    color: #fffdf5;
+    border: 1px solid #55584b;
+    border-radius: 12px;
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+
+#ticketQuantity::-webkit-inner-spin-button,
+#ticketQuantity::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+
+/* TONG TIEN MUA VE */
+
+.booking-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 25px;
+    padding-top: 25px;
+    border-top: 1px solid #484b40;
+}
+
+.booking-total span {
+    font-size: 20px;
+    color: #c2c4ba;
+}
+
+.booking-total strong,
+#totalPrice {
+    color: #f4ce46;
+    font-size: 36px;
+    font-weight: 800;
+}
+
+.booking-button {
+    width: 100%;
+    min-height: 68px !important;
+    margin-top: 25px;
+    font-size: 22px !important;
+    font-weight: 800;
+}
+
+.remaining-tickets {
+    color: #a5d6b4;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+
+/* THONG BAO */
+
+.toast,
+#toast {
+    font-size: 18px;
+    padding: 20px 25px;
+    border-radius: 14px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, .4);
+}
+
+
+/* GIAO DIEN SANG */
+
+body.light:has(#workspace:not([hidden])) {
+    background-image: linear-gradient( rgba(245, 243, 235, .88), rgba(245, 243, 235, .92)), url('/images/main-bg.png');
+}
+
+body.light .sidebar,
+body.light .topbar,
+body.light .event-card,
+body.light .stat,
+body.light .stat-card,
+body.light .stat-box,
+body.light .kpi-card,
+body.light .panel,
+body.light .chart-card,
+body.light .chart-panel,
+body.light .table-card,
+body.light .form-card,
+body.light .account-card,
+body.light .profile-card,
+body.light .checkin-card,
+body.light #eventForm,
+body.light #checkinForm {
+    background: rgba(255, 255, 255, .97);
+    color: #20221b;
+}
+
+body.light .sidebar button {
+    color: #34382e;
+}
+
+body.light .sidebar button.active {
+    background: #fff1b5;
+    color: #70540b;
+}
+
+body.light .stat-card span,
+body.light .stat span,
+body.light .stat-box span,
+body.light .kpi-card span {
+    color: #55594e;
+}
+
+body.light #totalEvents,
+body.light #totalTickets,
+body.light #totalCustomers,
+body.light #totalUsed,
+body.light #totalRevenue {
+    color: #20221b;
+}
+
+body.light #workspace input,
+body.light #workspace select,
+body.light #workspace textarea {
+    background: #f5f5ef;
+    color: #20221b;
+    border-color: #bfc2b7;
+}
+
+body.light .price,
+body.light .event-price {
+    color: #80631e;
+}
+
+body.light table {
+    background: #ffffff;
+}
+
+body.light th {
+    background: #eceee5;
+    color: #70540b;
+}
+
+body.light td {
+    color: #20221b;
+}
+
+
+/* MENU THU GON */
+
+body.sidebar-collapsed .sidebar button {
+    font-size: 0;
+}
+
+
+/* TABLET */
+
+@media (max-width: 900px) {
+    .hero,
+    .dashboard-hero {
+        min-height: 280px;
+        padding: 28px;
+    }
+    .hero h1,
+    .dashboard-hero h1 {
+        font-size: 42px;
+    }
+    #detailModal {
+        padding: 15px;
+    }
+    #detailModal .modal-card,
+    #detailModal .modal-content,
+    #detailModal .modal-box,
+    #detailModal .modal-panel,
+    #detailModal>div {
+        padding: 25px;
+    }
+    body:has(#workspace:not([hidden])),
+    body:has(#eventList):not(:has(#workspace)) {
+        background-attachment: scroll;
+    }
+}
+
+
+/* DIEN THOAI */
+
+@media (max-width: 600px) {
+    .hero,
+    .dashboard-hero {
+        min-height: 250px;
+        padding: 22px;
+    }
+    .hero h1,
+    .dashboard-hero h1 {
+        font-size: 36px;
+    }
+    .hero p,
+    .dashboard-hero p {
+        font-size: 17px;
+    }
+    .event-body {
+        padding: 18px;
+    }
+    .event-card h3 {
+        font-size: 24px;
+    }
+    #detailModal:not([hidden]) {
+        padding: 10px;
+    }
+    #detailModal .modal-card,
+    #detailModal .modal-content,
+    #detailModal .modal-box,
+    #detailModal .modal-panel,
+    #detailModal>div {
+        padding: 20px;
+        border-radius: 18px;
+    }
+    #detailContent h2 {
+        font-size: 28px;
+    }
+    .booking-box {
+        padding: 18px;
+    }
+    .booking-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .quantity-control button,
+    #minusQuantity,
+    #plusQuantity {
+        width: 54px;
+        height: 54px;
+    }
+    #ticketQuantity {
+        width: 70px;
+        height: 54px;
+    }
+    #totalPrice {
+        font-size: 28px;
+    }
+    .booking-button {
+        font-size: 19px !important;
+    }
+    .stat-card,
+    .stat,
+    .stat-box {
+        padding: 16px;
+    }
+}
+
+
+/* HO TRO NGUOI DUNG */
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid #f4ce46;
+    outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}

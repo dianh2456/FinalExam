@@ -1,0 +1,681 @@
+/* =========================================
+   EVENTPASS X - LUXE REBEL
+   ELECTRONIC TICKET WALLET
+========================================= */
+
+:root {
+    --wallet-bg: #141a14;
+    --wallet-panel: #20271f;
+    --wallet-gold: #d5bd85;
+    --wallet-text: #f5f3eb;
+    --wallet-muted: #b9c2b7;
+    --wallet-border: rgba(213, 189, 133, .25);
+    --wallet-green: #9ac7a4;
+    --wallet-red: #e36b77;
+    --wallet-blue: #9cacc1;
+}
+
+
+/* =========================================
+   RESET BO CUC
+========================================= */
+
+body.customer-page #ticketList {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    background: transparent !important;
+    overflow: visible !important;
+}
+
+#ticketList * {
+    box-sizing: border-box;
+}
+
+#ticketList [hidden] {
+    display: none !important;
+}
+
+#ticketList .wallet-wrapper {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: transparent !important;
+}
+
+
+/* =========================================
+   THONG KE VE
+========================================= */
+
+#ticketList .wallet-summary {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+#ticketList .wallet-stat {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 155px;
+    padding: 24px;
+    background: #1c241c !important;
+    color: var(--wallet-text);
+    border: 1px solid var(--wallet-border);
+    border-radius: 18px;
+}
+
+#ticketList .wallet-stat svg {
+    width: 30px;
+    height: 30px;
+    color: var(--wallet-gold);
+}
+
+#ticketList .wallet-stat span {
+    color: var(--wallet-muted);
+    font-size: 15px;
+}
+
+#ticketList .wallet-stat strong {
+    color: var(--wallet-text);
+    font-size: 36px;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   TONG GIA TRI VE
+========================================= */
+
+#ticketList .wallet-total {
+    display: block !important;
+    margin-bottom: 30px;
+    padding: 30px;
+    background: linear-gradient( 120deg, #283126, #171e17) !important;
+    border: 1px solid var(--wallet-border);
+    border-radius: 20px;
+}
+
+#ticketList .wallet-total span {
+    color: var(--wallet-muted);
+    font-size: 17px;
+}
+
+#ticketList .wallet-total h2 {
+    margin: 12px 0;
+    color: var(--wallet-gold);
+    font-size: clamp(28px, 4vw, 44px);
+}
+
+#ticketList .wallet-total p {
+    color: var(--wallet-muted);
+}
+
+
+/* =========================================
+   TIEU DE DANH SACH VE
+========================================= */
+
+#ticketList .wallet-heading {
+    padding: 24px;
+    margin-bottom: 25px;
+    background: #192019 !important;
+    border: 1px solid var(--wallet-border);
+    border-left: 5px solid var(--wallet-gold);
+    border-radius: 14px;
+}
+
+#ticketList .wallet-heading h2 {
+    margin: 0 0 10px;
+    color: var(--wallet-text);
+    font-size: 28px;
+}
+
+#ticketList .wallet-heading p {
+    margin: 0;
+    color: var(--wallet-muted);
+    font-size: 16px;
+}
+
+
+/* =========================================
+   LUOI THE VE
+========================================= */
+
+body.customer-page #ticketList .group-ticket-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    align-items: start !important;
+    gap: 25px !important;
+    width: 100% !important;
+    background: transparent !important;
+}
+
+
+/* =========================================
+   THE VE DIEN TU
+========================================= */
+
+body.customer-page #ticketList .group-ticket-card {
+    position: relative !important;
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #1c231c !important;
+    background-image: none !important;
+    color: var(--wallet-text) !important;
+    border: 1px solid var(--wallet-border) !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .2);
+}
+
+#ticketList .group-ticket-card::before,
+#ticketList .group-ticket-card::after,
+#ticketList .group-ticket-main::before,
+#ticketList .group-ticket-main::after {
+    display: none !important;
+    content: none !important;
+}
+
+
+/* =========================================
+   ANH TRAI - NOI DUNG PHAI
+========================================= */
+
+body.customer-page #ticketList .group-ticket-main {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr) !important;
+    grid-template-rows: auto !important;
+    align-items: stretch !important;
+    gap: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 390px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #1c231c !important;
+    background-image: none !important;
+    overflow: hidden !important;
+}
+
+
+/* =========================================
+   FIX LOI ANH DE LEN NOI DUNG
+========================================= */
+
+body.customer-page #ticketList .group-ticket-card .group-ticket-main>img {
+    position: relative !important;
+    inset: auto !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 100% !important;
+    min-height: 0 !important;
+    max-height: 460px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    object-fit: cover !important;
+    object-position: center !important;
+    border: none !important;
+    border-radius: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    z-index: 0 !important;
+}
+
+
+/* =========================================
+   NOI DUNG VE
+========================================= */
+
+body.customer-page #ticketList .group-ticket-main>.group-ticket-info {
+    position: relative !important;
+    inset: auto !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 25px !important;
+    background: #20271f !important;
+    background-image: none !important;
+    color: var(--wallet-text) !important;
+    text-align: left !important;
+    transform: none !important;
+    opacity: 1 !important;
+    z-index: 1 !important;
+}
+
+#ticketList .group-ticket-info::before,
+#ticketList .group-ticket-info::after {
+    display: none !important;
+    content: none !important;
+}
+
+#ticketList .group-ticket-info .eyebrow {
+    display: block !important;
+    color: var(--wallet-gold) !important;
+    font-size: 11px !important;
+    font-weight: 700;
+    letter-spacing: 3px;
+}
+
+#ticketList .group-ticket-info h2 {
+    margin: 0 !important;
+    color: var(--wallet-text) !important;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25px !important;
+    font-weight: 700;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+
+#ticketList .group-ticket-info p {
+    position: relative !important;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 !important;
+    color: var(--wallet-muted) !important;
+    font-size: 15px !important;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+#ticketList .group-ticket-info p svg {
+    width: 17px !important;
+    height: 17px !important;
+    flex-shrink: 0;
+    color: var(--wallet-gold);
+}
+
+
+/* =========================================
+   HANG VE VA SO LUONG
+========================================= */
+
+#ticketList .event-tags {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#ticketList .tier {
+    display: inline-block !important;
+    padding: 7px 12px !important;
+    background: rgba(213, 189, 133, .13) !important;
+    color: var(--wallet-gold) !important;
+    border: 1px solid var(--wallet-border);
+    border-radius: 7px;
+    font-size: 12px !important;
+    font-weight: 700;
+}
+
+#ticketList .badge {
+    display: inline-block !important;
+    padding: 7px 12px !important;
+    background: #364235 !important;
+    color: #e2e9de !important;
+    border-radius: 7px;
+    font-size: 12px !important;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   TRANG THAI VE
+========================================= */
+
+#ticketList .group-status {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 7px !important;
+    width: 100%;
+    margin: 5px 0;
+}
+
+#ticketList .ticket-status {
+    position: static !important;
+    display: inline-flex !important;
+    align-items: center;
+    padding: 6px 10px !important;
+    border-radius: 7px;
+    font-size: 12px !important;
+    font-weight: 600;
+    white-space: normal;
+}
+
+#ticketList .ticket-status.valid {
+    background: #293d2c !important;
+    color: #b8e4c0 !important;
+    border: 1px solid #47674b;
+}
+
+#ticketList .ticket-status.used {
+    background: #293542 !important;
+    color: #c3d8f1 !important;
+    border: 1px solid #475b70;
+}
+
+#ticketList .ticket-status.cancelled {
+    background: #41292c !important;
+    color: #f0b5bc !important;
+    border: 1px solid #75474c;
+}
+
+
+/* =========================================
+   GIA VE
+========================================= */
+
+#ticketList .group-ticket-info h3.price {
+    display: block !important;
+    width: 100% !important;
+    margin: 5px 0 !important;
+    padding-top: 15px;
+    color: var(--wallet-gold) !important;
+    border-top: 1px dashed var(--wallet-border);
+    font-size: clamp(23px, 2.5vw, 32px) !important;
+    font-weight: 800;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================================
+   NUT XEM VE
+========================================= */
+
+body.customer-page #ticketList .group-ticket-info .group-expand {
+    position: static !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100% !important;
+    min-height: 50px !important;
+    margin-top: auto !important;
+    padding: 12px !important;
+    background: #303a2e !important;
+    color: var(--wallet-gold) !important;
+    border: 1px solid var(--wallet-border) !important;
+    border-radius: 10px !important;
+    font-size: 15px !important;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+#ticketList .group-expand:hover {
+    background: var(--wallet-gold) !important;
+    color: #141a14 !important;
+}
+
+
+/* =========================================
+   DANH SACH VE KHI MO RONG
+========================================= */
+
+body.customer-page #ticketList .group-ticket-details:not([hidden]) {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 12px;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 20px !important;
+    background: #141a14 !important;
+    border-top: 1px dashed var(--wallet-border);
+    overflow: visible !important;
+}
+
+#ticketList .group-ticket-details[hidden] {
+    display: none !important;
+}
+
+
+/* =========================================
+   TUNG VE RIENG
+========================================= */
+
+#ticketList .individual-ticket {
+    position: relative !important;
+    display: grid !important;
+    grid-template-columns: 45px minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 14px;
+    width: 100% !important;
+    padding: 15px;
+    background: #242d23 !important;
+    border: 1px solid var(--wallet-border);
+    border-radius: 12px;
+}
+
+#ticketList .individual-ticket-icon {
+    display: grid;
+    place-items: center;
+    width: 45px;
+    height: 45px;
+    background: rgba(213, 189, 133, .12);
+    color: var(--wallet-gold);
+    border-radius: 10px;
+}
+
+#ticketList .individual-ticket-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+#ticketList .individual-ticket-info {
+    display: flex !important;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    min-width: 0;
+}
+
+#ticketList .individual-ticket-info strong {
+    color: var(--wallet-text) !important;
+    font-size: 16px;
+}
+
+#ticketList .individual-ticket-info small {
+    color: var(--wallet-muted) !important;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+#ticketList .individual-ticket-actions {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+#ticketList .individual-ticket-actions button {
+    min-height: 42px !important;
+    padding: 8px 12px !important;
+    font-size: 13px !important;
+    border-radius: 8px !important;
+}
+
+
+/* =========================================
+   MA QR DIEN TU
+========================================= */
+
+#detailModal .digital-pass {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    width: 100% !important;
+    max-width: 620px !important;
+    margin: 15px auto !important;
+    padding: 30px !important;
+    background: #20271f !important;
+    color: var(--wallet-text) !important;
+    border: 1px solid var(--wallet-border);
+    border-radius: 24px;
+    text-align: center;
+}
+
+#detailModal .digital-pass h2 {
+    margin: 0;
+    color: var(--wallet-text) !important;
+    font-size: 30px;
+}
+
+#detailModal .digital-pass p {
+    margin: 5px 0;
+    color: var(--wallet-muted) !important;
+}
+
+#detailModal .qr-frame {
+    position: relative !important;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: fit-content !important;
+    max-width: 100% !important;
+    margin: 15px auto !important;
+    padding: 18px !important;
+    background: #ffffff !important;
+    border: 4px solid var(--wallet-gold);
+    border-radius: 18px;
+    overflow: hidden !important;
+}
+
+#detailModal #qrCode {
+    display: block !important;
+    width: 250px !important;
+    max-width: 100% !important;
+    height: auto !important;
+    color: #111111 !important;
+}
+
+#detailModal #qrCode img,
+#detailModal #qrCode canvas {
+    position: static !important;
+    max-width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    transform: none !important;
+}
+
+#detailModal .qr-ticket-code {
+    width: 100%;
+    padding: 15px;
+    background: #111610;
+    color: var(--wallet-gold) !important;
+    border: 1px dashed var(--wallet-border);
+    border-radius: 10px;
+    font-family: monospace;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+
+#detailModal .digital-pass .ticket-status.valid {
+    padding: 8px 18px;
+    background: #293d2c !important;
+    color: #b8e4c0 !important;
+    border-radius: 8px;
+    font-weight: 700;
+}
+
+
+/* =========================================
+   RESPONSIVE TABLET
+========================================= */
+
+@media (max-width: 1250px) {
+    body.customer-page #ticketList .group-ticket-grid {
+        grid-template-columns: 1fr !important;
+    }
+    body.customer-page #ticketList .group-ticket-main {
+        grid-template-columns: minmax(0, 35%) minmax(0, 1fr) !important;
+    }
+    #ticketList .wallet-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE DIEN THOAI
+========================================= */
+
+@media (max-width: 650px) {
+    #ticketList .wallet-summary {
+        gap: 12px;
+    }
+    #ticketList .wallet-stat {
+        padding: 16px;
+        min-height: 125px;
+    }
+    #ticketList .wallet-stat strong {
+        font-size: 28px;
+    }
+    #ticketList .wallet-total {
+        padding: 20px;
+    }
+    body.customer-page #ticketList .group-ticket-main {
+        grid-template-columns: 1fr !important;
+        grid-template-rows: 240px auto !important;
+        min-height: 0 !important;
+    }
+    body.customer-page #ticketList .group-ticket-card .group-ticket-main>img {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        width: 100% !important;
+        height: 240px !important;
+        max-height: 240px !important;
+    }
+    body.customer-page #ticketList .group-ticket-main>.group-ticket-info {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+        padding: 20px !important;
+    }
+    #ticketList .group-ticket-info h2 {
+        font-size: 23px !important;
+    }
+    #ticketList .individual-ticket {
+        grid-template-columns: 40px minmax(0, 1fr);
+    }
+    #ticketList .individual-ticket-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-end;
+    }
+    #detailModal .digital-pass {
+        padding: 20px !important;
+    }
+    #detailModal .qr-frame {
+        padding: 12px !important;
+    }
+}

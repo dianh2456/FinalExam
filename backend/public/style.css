@@ -1,0 +1,1625 @@
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+:root {
+    --bg: #111210;
+    --panel: #1c1e1a;
+    --input: #141610;
+    --text: #fffdf5;
+    --muted: #bfc2b7;
+    --gold: #d5bd85;
+    --yellow: #f4ce46;
+    --border: #414438;
+    --green: #a5d6b4;
+    --red: #ff9999;
+    --sidebar-width: 280px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--text);
+    background: var(--bg);
+    font-family: "Be Vietnam Pro", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+body.light {
+    --bg: #eeefe8;
+    --panel: #ffffff;
+    --input: #f5f5ef;
+    --text: #20221b;
+    --muted: #5b6052;
+    --gold: #80631e;
+    --border: #d2d5c8;
+    --green: #286d43;
+    --red: #b92d39;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    background: radial-gradient( ellipse at 90% 0%, rgba(244, 206, 70, .12), transparent 35%), radial-gradient( ellipse at 10% 90%, rgba(227, 38, 54, .09), transparent 35%), repeating-linear-gradient( 135deg, transparent 0px, transparent 95px, rgba(213, 189, 133, .035) 96px, transparent 99px);
+    pointer-events: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+button:disabled {
+    opacity: .45;
+    cursor: not-allowed;
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--yellow);
+    outline-offset: 4px;
+}
+
+a {
+    color: var(--gold);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+svg {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: "Space Grotesk", "Be Vietnam Pro", sans-serif;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: 44px;
+}
+
+h2 {
+    font-size: 32px;
+}
+
+h3 {
+    font-size: 24px;
+}
+
+p {
+    line-height: 1.7;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.gold {
+    color: var(--gold);
+}
+
+.eyebrow,
+.kicker {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+}
+
+
+/* ===================================
+   THUONG HIEU
+=================================== */
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.logo,
+.brand-logo,
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: var(--yellow);
+    color: #111210;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 36px;
+    font-weight: 700;
+    transform: rotate(-4deg);
+    box-shadow: 4px 4px 0 #bd2936;
+}
+
+.brand strong {
+    display: block;
+    font-size: 19px;
+    letter-spacing: 1px;
+}
+
+.brand small {
+    display: block;
+    color: var(--gold);
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+
+/* ===================================
+   TRANG DANG NHAP
+=================================== */
+
+.login-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.login-art {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 100vh;
+    padding: 55px;
+    overflow: hidden;
+    background: linear-gradient( 150deg, rgba(10, 10, 10, .8), rgba(10, 10, 10, .25), rgba(10, 10, 10, .95)), url('/images/power.jpg') center / cover, #24251e;
+}
+
+.login-art>* {
+    position: relative;
+    z-index: 2;
+}
+
+.login-art::before {
+    content: 'NO RULES';
+    position: absolute;
+    top: 30%;
+    left: -35px;
+    z-index: 0;
+    font-family: "Space Grotesk", sans-serif;
+    font-size: clamp(100px, 12vw, 200px);
+    font-weight: 700;
+    font-style: italic;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(244, 206, 70, .35);
+    transform: rotate(-17deg);
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.login-art h1 {
+    margin: 20px 0;
+    font-size: clamp(55px, 6vw, 100px);
+    line-height: 1.02;
+    letter-spacing: -4px;
+    color: #fffdf5;
+}
+
+.login-art h1 span {
+    color: var(--yellow);
+}
+
+.login-art p {
+    max-width: 550px;
+    color: #f5f3eb;
+    font-size: 19px;
+}
+
+.login-art svg:not(.lucide) {
+    width: min(300px, 70%);
+    height: auto;
+}
+
+.login-art .brand {
+    color: #fffdf5;
+}
+
+.login-side {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    overflow: hidden;
+    background: radial-gradient( circle at 100% 0%, rgba(244, 206, 70, .12), transparent 40%), var(--bg);
+}
+
+.login-side::before {
+    content: 'X';
+    position: absolute;
+    top: -100px;
+    right: -60px;
+    font-size: 550px;
+    line-height: 1;
+    font-weight: 800;
+    color: transparent;
+    -webkit-text-stroke: 3px rgba(213, 189, 133, .12);
+    transform: rotate(-20deg);
+    pointer-events: none;
+}
+
+.login-card {
+    position: relative;
+    width: 100%;
+    max-width: 620px;
+    padding: 42px;
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--yellow);
+    border-radius: 24px;
+    background: var(--panel);
+    box-shadow: 0 25px 70px rgba(0, 0, 0, .3);
+}
+
+.login-card h1,
+.login-card h2 {
+    margin: 15px 0;
+    font-size: 40px;
+    letter-spacing: -1px;
+}
+
+.login-card>p {
+    color: var(--muted);
+    font-size: 17px;
+}
+
+#loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+
+/* ===================================
+   FORM VA O NHAP LIEU
+=================================== */
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.field,
+.input-group,
+.form-group {
+    position: relative;
+    min-width: 0;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    min-height: 54px;
+    padding: 13px 17px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--input);
+    color: var(--text);
+    outline: none;
+    font-size: 17px;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: var(--muted);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(213, 189, 133, .1);
+}
+
+textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+#loginForm input {
+    min-height: 62px;
+    font-size: 18px;
+}
+
+.password-wrap,
+.password-field,
+.password-wrapper,
+.input-wrap {
+    position: relative;
+}
+
+#password {
+    padding-right: 60px;
+}
+
+#togglePassword {
+    position: absolute;
+    top: 50%;
+    right: 10px;
+    transform: translateY(-50%);
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+}
+
+.field>#togglePassword,
+.input-group>#togglePassword {
+    top: auto;
+    bottom: 10px;
+    transform: none;
+}
+
+#togglePassword:hover {
+    color: var(--gold);
+}
+
+#loginError {
+    padding: 13px;
+    border: 1px solid var(--red);
+    border-radius: 10px;
+    background: rgba(227, 38, 54, .08);
+    color: var(--red);
+}
+
+.register-link {
+    margin-top: 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 17px;
+}
+
+.register-link a {
+    color: var(--gold);
+    font-weight: 700;
+}
+
+.secure-note {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin-top: 25px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* ===================================
+   NUT BAM
+=================================== */
+
+.btn,
+.primary,
+.secondary,
+.danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 12px 18px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.btn:hover:not(:disabled),
+.secondary:hover:not(:disabled) {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.btn.primary,
+.primary {
+    border-color: var(--yellow);
+    background: var(--yellow);
+    color: #111210;
+    font-weight: 700;
+}
+
+.btn.primary:hover:not(:disabled),
+.primary:hover:not(:disabled) {
+    background: #ffe17a;
+    transform: translateY(-2px);
+}
+
+.btn.danger,
+.danger {
+    border-color: var(--red);
+    background: transparent;
+    color: var(--red);
+}
+
+.btn.danger:hover:not(:disabled),
+.danger:hover:not(:disabled) {
+    background: rgba(227, 38, 54, .1);
+}
+
+.login-submit {
+    width: 100%;
+    min-height: 64px;
+    font-size: 20px;
+    box-shadow: 0 6px 0 #a68b25;
+}
+
+
+/* ===================================
+   BO CUC QUAN TRI
+=================================== */
+
+#workspace,
+.workspace {
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: var(--sidebar-width);
+    padding: 25px 18px;
+    overflow-y: auto;
+    background: var(--panel);
+    border-right: 1px solid var(--border);
+    transition: width .25s, transform .25s;
+}
+
+.sidebar .brand {
+    margin-bottom: 25px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-label,
+.nav-label,
+.nav-title,
+.menu-label,
+.menu-title {
+    margin: 18px 8px 8px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.sidebar button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 52px;
+    padding: 12px 14px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+    text-align: left;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.sidebar button:hover {
+    background: var(--input);
+    color: var(--gold);
+}
+
+.sidebar button.active {
+    border-color: rgba(213, 189, 133, .3);
+    background: rgba(213, 189, 133, .12);
+    color: var(--gold);
+    box-shadow: inset 3px 0 var(--yellow);
+}
+
+.sidebar-bottom,
+.sidebar-footer {
+    margin-top: auto;
+}
+
+.sidebar-art,
+.sidebar-banner,
+.sidebar-culture,
+.culture-card,
+.daisy-card {
+    position: relative;
+    margin-top: auto;
+    padding: 20px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: var(--input);
+}
+
+.sidebar svg:not(.lucide) {
+    width: 65px;
+    height: 65px;
+}
+
+#logoutButton {
+    color: var(--red);
+}
+
+
+/* ===================================
+   NOI DUNG CHINH
+=================================== */
+
+#workspace>main,
+#workspace>.main,
+#workspace>.main-content,
+#workspace>.main-area,
+#workspace>.content,
+#workspace>.workspace-main,
+#workspace>.main-panel,
+#workspace>.main-shell {
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: var(--sidebar-width);
+    transition: margin-left .25s;
+}
+
+#workspace>.sidebar~div:not(.overlay) {
+    min-width: 0;
+    margin-left: var(--sidebar-width);
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    min-height: 80px;
+    padding: 18px 30px;
+    border-bottom: 1px solid var(--border);
+    background: var(--panel);
+}
+
+.topbar-left,
+.topbar-right,
+.topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#pageTitle {
+    margin: 0;
+    font-size: 25px;
+}
+
+#menuButton,
+#profileButton,
+.icon-btn,
+.icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 46px;
+    height: 46px;
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: var(--input);
+    color: var(--text);
+}
+
+#menuButton:hover,
+#profileButton:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+}
+
+.connection,
+.connection-status,
+.connection-badge {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+#connectionDot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--green);
+}
+
+#connectionDot.offline {
+    background: var(--red);
+}
+
+.page {
+    width: 100%;
+    max-width: 1800px;
+    margin: auto;
+    padding: 30px;
+    animation: pageIn .3s ease;
+}
+
+@keyframes pageIn {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ===================================
+   BANNER GRAFFITI QUAN TRI
+=================================== */
+
+.hero,
+.dashboard-hero {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    min-height: 300px;
+    padding: 40px;
+    overflow: hidden;
+    border: 1px solid #55584b;
+    border-radius: 24px;
+    background: radial-gradient( ellipse at 90% 20%, rgba(244, 206, 70, .18), transparent 40%), linear-gradient( 120deg, #20231a, #111210);
+    color: #fffdf5;
+}
+
+.hero>*,
+.dashboard-hero>* {
+    position: relative;
+    z-index: 2;
+}
+
+.hero::before,
+.dashboard-hero::before {
+    content: 'REBEL';
+    position: absolute;
+    top: -10px;
+    right: -30px;
+    z-index: 0;
+    color: transparent;
+    -webkit-text-stroke: 2px rgba(244, 206, 70, .18);
+    font-size: clamp(100px, 14vw, 230px);
+    font-weight: 800;
+    font-style: italic;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+
+.hero::after,
+.dashboard-hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: radial-gradient( circle at 85% 20%, #e32636 0 4px, transparent 6px), radial-gradient( circle at 90% 30%, #f4ce46 0 3px, transparent 5px), radial-gradient( circle at 95% 25%, #f4ce46 0 6px, transparent 8px), linear-gradient( 155deg, transparent 82%, rgba(227, 38, 54, .35) 82.5%, transparent 84%);
+    pointer-events: none;
+}
+
+.hero h1,
+.hero h2,
+.dashboard-hero h1,
+.dashboard-hero h2 {
+    margin: 12px 0;
+    font-size: clamp(38px, 4vw, 65px);
+    letter-spacing: -2px;
+}
+
+.hero p,
+.dashboard-hero p {
+    color: #d5d7cc;
+    font-size: 17px;
+}
+
+.hero svg:not(.lucide),
+.dashboard-hero svg:not(.lucide) {
+    width: 190px;
+    height: 190px;
+    flex-shrink: 0;
+    transform: rotate(-12deg);
+}
+
+
+/* ===================================
+   THE THONG KE
+=================================== */
+
+.stats,
+.stats-grid,
+.stat-grid,
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0;
+}
+
+.stat,
+.stat-card,
+.stat-box,
+.kpi-card {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--panel);
+}
+
+.stat-card svg,
+.stat svg,
+.stat-box svg,
+.kpi-card svg {
+    width: 28px;
+    height: 28px;
+    color: var(--gold);
+}
+
+.stat-card span,
+.stat span,
+.stat-box span {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.stat-card strong,
+.stat strong,
+.stat-box strong,
+#totalEvents,
+#totalTickets,
+#totalCustomers,
+#totalUsed,
+#totalRevenue {
+    display: block;
+    margin-top: 8px;
+    color: var(--text);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 38px;
+    font-weight: 700;
+}
+
+
+/* ===================================
+   PANEL VA BIEU DO
+=================================== */
+
+.panel,
+.chart-card,
+.chart-panel,
+.table-card,
+.form-card,
+.account-card,
+.checkin-card {
+    margin: 22px 0;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--panel);
+}
+
+.panel h2,
+.panel h3,
+.chart-card h2 {
+    margin-top: 8px;
+}
+
+.section-heading,
+.section-head,
+.section-header,
+.page-heading,
+.page-header,
+.panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.chart-row {
+    display: grid;
+    grid-template-columns: minmax(120px, 200px) minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 15px;
+    margin: 18px 0;
+    font-size: 14px;
+}
+
+.chart-track,
+.chart-bar,
+.bar-track,
+.progress-track {
+    height: 10px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--border);
+}
+
+.chart-track span,
+.chart-bar span,
+.bar-track span,
+.progress-track span,
+.chart-fill,
+.bar-fill,
+.progress-fill {
+    display: block;
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient( 90deg, var(--gold), var(--yellow));
+}
+
+
+/* ===================================
+   DANH SACH SU KIEN
+=================================== */
+
+.toolbar,
+.filters,
+.filter-bar,
+.event-filters {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.toolbar input,
+.filters input,
+.filter-bar input,
+.event-filters input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.toolbar select,
+.filters select,
+.filter-bar select,
+.event-filters select {
+    width: auto;
+    min-width: 160px;
+}
+
+.event-grid,
+#eventList,
+#featured {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 20px;
+}
+
+.event-card {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--panel);
+    transition: .25s ease;
+}
+
+.event-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-4px);
+}
+
+.poster {
+    position: relative;
+    height: 290px;
+    overflow: hidden;
+    isolation: isolate;
+    background: linear-gradient( 135deg, #33372a, #151710);
+}
+
+.song-cover,
+.poster>img {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .4s;
+}
+
+.song-cover {
+    opacity: 0;
+}
+
+.poster.has-cover .song-cover {
+    opacity: 1;
+}
+
+.event-card:hover .song-cover {
+    transform: scale(1.04);
+}
+
+.poster-flower {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 160px !important;
+    height: 160px !important;
+    transform: translate(-50%, -50%);
+}
+
+.poster.has-cover .poster-flower {
+    display: none;
+}
+
+.poster-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    background: linear-gradient( transparent 15%, rgba(0, 0, 0, .85));
+    pointer-events: none;
+}
+
+.poster-content {
+    position: absolute;
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+    z-index: 3;
+    color: #fffdf5;
+}
+
+.poster-index {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    z-index: 3;
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: rgba(0, 0, 0, .7);
+    color: #fffdf5;
+    font-size: 13px;
+}
+
+.poster-title {
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 29px;
+    font-weight: 700;
+    line-height: 1.1;
+}
+
+.poster-artist,
+.poster-song,
+.poster-caption {
+    color: #f5f3eb;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.event-body {
+    padding: 22px;
+}
+
+.event-body h3 {
+    margin: 15px 0;
+    font-size: 25px;
+}
+
+.event-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.event-meta>div,
+.event-meta>span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.event-meta svg {
+    width: 18px;
+    height: 18px;
+    color: var(--gold);
+}
+
+.music-label {
+    color: var(--gold);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.event-description,
+.description {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.badge,
+.status,
+.status-pill,
+.tier,
+.tier-badge,
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 11px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.status.open,
+.status.valid,
+.status-pill.open,
+.badge.valid,
+.pill.open {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.status.closed,
+.status.cancelled,
+.status-pill.closed,
+.badge.cancelled,
+.pill.closed {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.ticket-progress {
+    margin: 18px 0;
+}
+
+.progress {
+    height: 8px;
+    margin: 10px 0;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--border);
+}
+
+.progress span,
+.progress>div {
+    display: block;
+    height: 100%;
+    border-radius: 10px;
+    background: var(--gold);
+}
+
+.price,
+.event-price {
+    margin: 15px 0;
+    color: var(--gold);
+    font-family: "Space Grotesk", sans-serif;
+    font-size: 29px;
+    font-weight: 700;
+}
+
+.price small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.event-actions,
+.card-actions,
+.actions,
+.event-footer {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.event-actions button,
+.card-actions button,
+.actions button {
+    flex: 1;
+}
+
+.event-card button[data-edit],
+.event-card button[data-delete] {
+    min-height: 44px;
+    padding: 10px 15px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--input);
+    color: var(--gold);
+    font-size: 14px;
+}
+
+.event-card button[data-delete] {
+    color: var(--red);
+}
+
+
+/* ===================================
+   TAO VA SUA SU KIEN
+=================================== */
+
+#eventForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    padding: 30px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--panel);
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#eventForm>.form-grid,
+#eventForm>.form-actions,
+#eventForm>.full,
+#eventForm>.full-width,
+#eventForm>.span-2,
+#eventForm> :has(textarea) {
+    grid-column: 1 / -1;
+}
+
+.form-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+
+/* ===================================
+   BANG KHACH THAM DU
+=================================== */
+
+.table-wrap,
+.table-wrapper,
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 1px solid var(--border);
+    background: var(--panel);
+    font-size: 15px;
+}
+
+th,
+td {
+    padding: 17px;
+    border-bottom: 1px solid var(--border);
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+th {
+    background: var(--input);
+    color: var(--gold);
+    font-weight: 700;
+}
+
+td {
+    color: var(--text);
+}
+
+tbody tr:hover {
+    background: rgba(213, 189, 133, .05);
+}
+
+
+/* ===================================
+   CHECK-IN
+=================================== */
+
+#checkinForm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 15px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--panel);
+}
+
+#checkinForm input {
+    flex: 1;
+    min-width: 200px;
+    min-height: 60px;
+}
+
+#checkinForm button {
+    min-height: 60px;
+}
+
+#scanResult:not(:empty) {
+    margin-top: 20px;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    background: var(--panel);
+}
+
+#scanResult .success,
+.scan-success,
+.result-success {
+    color: var(--green);
+}
+
+#scanResult .error,
+.scan-error,
+.result-error {
+    color: var(--red);
+}
+
+
+/* ===================================
+   TAI KHOAN
+=================================== */
+
+.account-card,
+.profile-card {
+    max-width: 800px;
+    padding: 35px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--panel);
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    background: var(--yellow);
+    color: #111210;
+}
+
+.avatar svg {
+    width: 40px;
+    height: 40px;
+}
+
+#accountName {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+#accountEmail,
+#accountRole {
+    font-size: 17px;
+    color: var(--muted);
+}
+
+
+/* ===================================
+   THONG BAO
+=================================== */
+
+.toast,
+#toast {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    z-index: 200;
+    max-width: calc(100% - 50px);
+    padding: 18px 25px;
+    border: 1px solid var(--green);
+    border-radius: 12px;
+    background: var(--panel);
+    color: var(--green);
+    font-size: 16px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, .3);
+}
+
+.toast.error,
+#toast.error {
+    border-color: var(--red);
+    color: var(--red);
+}
+
+.empty,
+.empty-state {
+    grid-column: 1 / -1;
+    padding: 40px;
+    border: 1px dashed var(--border);
+    border-radius: 15px;
+    color: var(--muted);
+    text-align: center;
+}
+
+
+/* ===================================
+   THU GON MENU
+=================================== */
+
+body.sidebar-collapsed {
+    --sidebar-width: 85px;
+}
+
+body.sidebar-collapsed .sidebar {
+    padding: 20px 12px;
+}
+
+body.sidebar-collapsed .sidebar button {
+    justify-content: center;
+    font-size: 0;
+}
+
+body.sidebar-collapsed .sidebar button svg {
+    width: 24px;
+    height: 24px;
+}
+
+body.sidebar-collapsed .sidebar button span,
+body.sidebar-collapsed .sidebar .brand>div:not(:first-child),
+body.sidebar-collapsed .sidebar .brand strong,
+body.sidebar-collapsed .sidebar .brand small,
+body.sidebar-collapsed .sidebar .nav-label,
+body.sidebar-collapsed .sidebar .nav-title,
+body.sidebar-collapsed .sidebar .menu-label,
+body.sidebar-collapsed .sidebar .sidebar-label,
+body.sidebar-collapsed .sidebar-art,
+body.sidebar-collapsed .sidebar-culture,
+body.sidebar-collapsed .culture-card {
+    display: none;
+}
+
+
+/* ===================================
+   THANH CUON
+=================================== */
+
+::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #666a58;
+    border-radius: 20px;
+}
+
+
+/* ===================================
+   RESPONSIVE
+=================================== */
+
+@media (max-width: 1350px) {
+    .event-grid,
+    #eventList,
+    #featured {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .stats,
+    .stats-grid,
+    .stat-grid,
+    .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .login-art {
+        padding: 35px;
+    }
+    .login-side {
+        padding: 30px;
+    }
+    .login-card {
+        padding: 32px;
+    }
+}
+
+@media (max-width: 900px) {
+    body,
+    body.sidebar-collapsed {
+        --sidebar-width: 280px;
+    }
+    .sidebar {
+        transform: translateX(-100%);
+        box-shadow: 10px 0 40px rgba(0, 0, 0, .3);
+    }
+    body.sidebar-open .sidebar {
+        transform: translateX(0);
+    }
+    #workspace>main,
+    #workspace>.main,
+    #workspace>.main-content,
+    #workspace>.main-area,
+    #workspace>.content,
+    #workspace>.workspace-main,
+    #workspace>.main-panel,
+    #workspace>.main-shell,
+    #workspace>.sidebar~div:not(.overlay) {
+        margin-left: 0;
+    }
+    .login-page {
+        grid-template-columns: 1fr;
+    }
+    .login-art {
+        min-height: 350px;
+    }
+    .login-art h1 {
+        font-size: 55px;
+    }
+    .login-art svg:not(.lucide) {
+        max-width: 150px;
+    }
+    .hero,
+    .dashboard-hero {
+        padding: 25px;
+    }
+    .hero svg:not(.lucide),
+    .dashboard-hero svg:not(.lucide) {
+        width: 120px;
+        height: 120px;
+    }
+    .page {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 600px) {
+    .event-grid,
+    #eventList,
+    #featured,
+    #eventForm,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+    .stats,
+    .stats-grid,
+    .stat-grid,
+    .kpi-grid {
+        gap: 12px;
+    }
+    .stat-card,
+    .stat,
+    .stat-box {
+        padding: 16px;
+    }
+    .topbar {
+        padding: 15px;
+    }
+    .page {
+        padding: 15px;
+    }
+    .hero,
+    .dashboard-hero {
+        min-height: 250px;
+        flex-wrap: wrap;
+    }
+    .hero h1,
+    .dashboard-hero h1 {
+        font-size: 36px;
+    }
+    .hero svg:not(.lucide),
+    .dashboard-hero svg:not(.lucide) {
+        width: 90px;
+        height: 90px;
+    }
+    .login-art {
+        min-height: 280px;
+        padding: 25px;
+    }
+    .login-art h1 {
+        font-size: 43px;
+    }
+    .login-side {
+        padding: 20px 12px;
+    }
+    .login-card {
+        padding: 25px 20px;
+    }
+    .login-card h1,
+    .login-card h2 {
+        font-size: 32px;
+    }
+    .poster {
+        height: 270px;
+    }
+    .toolbar>*,
+    .filters>* {
+        width: 100%;
+    }
+    .chart-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+    }
+    #eventForm {
+        padding: 20px;
+    }
+    th,
+    td {
+        padding: 12px;
+    }
+    .table-wrap table,
+    .table-wrapper table {
+        min-width: 650px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
