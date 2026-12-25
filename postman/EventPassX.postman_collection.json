@@ -1,0 +1,404 @@
+{
+    "info": {
+        "name": "EVENTPASS X - LUXE REBEL",
+        "description": "Du an FinalExam - Chu de 33: Event Ticket. Sinh vien: Nguyen Le Duy Anh. Bo 17 REST API quan ly su kien, ve dien tu va check-in QR.",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "variable": [{
+            "key": "base_url",
+            "value": "https://eventpass-x.onrender.com/api"
+        },
+        {
+            "key": "admin_email",
+            "value": "admin@eventpass.local"
+        },
+        {
+            "key": "admin_password",
+            "value": ""
+        },
+        {
+            "key": "customer_email",
+            "value": "customer.test@example.com"
+        },
+        {
+            "key": "customer_password",
+            "value": ""
+        },
+        {
+            "key": "login_email",
+            "value": "{{admin_email}}"
+        },
+        {
+            "key": "login_password",
+            "value": "{{admin_password}}"
+        },
+        {
+            "key": "admin_token",
+            "value": ""
+        },
+        {
+            "key": "customer_token",
+            "value": ""
+        },
+        {
+            "key": "staff_token",
+            "value": ""
+        },
+        {
+            "key": "event_id",
+            "value": ""
+        },
+        {
+            "key": "test_event_id",
+            "value": ""
+        },
+        {
+            "key": "ticket_id",
+            "value": ""
+        },
+        {
+            "key": "ticket_code",
+            "value": ""
+        }
+    ],
+    "item": [{
+            "name": "01 - Kiem tra he thong",
+            "request": {
+                "method": "GET",
+                "url": "{{base_url}}/health",
+                "description": "Kiem tra Backend va ket noi MongoDB Atlas."
+            }
+        },
+        {
+            "name": "02 - Dang ky khach hang",
+            "request": {
+                "method": "POST",
+                "header": [{
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"Khach hang kiem thu\",\n  \"email\": \"{{customer_email}}\",\n  \"password\": \"{{customer_password}}\",\n  \"phone\": \"0900000000\"\n}"
+                },
+                "url": "{{base_url}}/auth/register"
+            }
+        },
+        {
+            "name": "03 - Dang nhap",
+            "event": [{
+                "listen": "test",
+                "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                        "if (pm.response.code === 200) {",
+                        "    const data = pm.response.json();",
+                        "    if (data.token && data.role === 'admin') {",
+                        "        pm.collectionVariables.set('admin_token', data.token);",
+                        "    }",
+                        "    if (data.token && data.role === 'customer') {",
+                        "        pm.collectionVariables.set('customer_token', data.token);",
+                        "    }",
+                        "    if (data.token && data.role === 'staff') {",
+                        "        pm.collectionVariables.set('staff_token', data.token);",
+                        "    }",
+                        "}"
+                    ]
+                }
+            }],
+            "request": {
+                "method": "POST",
+                "header": [{
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"email\": \"{{login_email}}\",\n  \"password\": \"{{login_password}}\"\n}"
+                },
+                "url": "{{base_url}}/auth/login",
+                "description": "Dang nhap va tu dong luu JWT theo vai tro."
+            }
+        },
+        {
+            "name": "04 - Danh sach su kien",
+            "event": [{
+                "listen": "test",
+                "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                        "if (pm.response.code === 200) {",
+                        "    const data = pm.response.json();",
+                        "    if (Array.isArray(data)) {",
+                        "        const event = data.find(e => e.canBook === true);",
+                        "        if (event) {",
+                        "            pm.collectionVariables.set('event_id', event._id);",
+                        "        }",
+                        "    }",
+                        "}"
+                    ]
+                }
+            }],
+            "request": {
+                "method": "GET",
+                "url": "{{base_url}}/events"
+            }
+        },
+        {
+            "name": "05 - Chi tiet su kien",
+            "request": {
+                "method": "GET",
+                "url": "{{base_url}}/events/{{event_id}}"
+            }
+        },
+        {
+            "name": "06 - Danh sach hang ve",
+            "request": {
+                "method": "GET",
+                "url": "{{base_url}}/events/{{event_id}}/ticket-types"
+            }
+        },
+        {
+            "name": "07 - Them su kien",
+            "event": [{
+                "listen": "test",
+                "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                        "if (pm.response.code === 200 || pm.response.code === 201) {",
+                        "    const data = pm.response.json();",
+                        "    const event = data.event || data;",
+                        "    if (event._id) {",
+                        "        pm.collectionVariables.set('test_event_id', event._id);",
+                        "    }",
+                        "}"
+                    ]
+                }
+            }],
+            "request": {
+                "auth": {
+                    "type": "bearer",
+                    "bearer": [{
+                        "key": "token",
+                        "value": "{{admin_token}}",
+                        "type": "string"
+                    }]
+                },
+                "method": "POST",
+                "header": [{
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"REBEL FEST TEST\",\n  \"category\": \"Âm nhạc\",\n  \"description\": \"Sự kiện kiểm thử REST API\",\n  \"venue\": \"Nha Trang, Khánh Hòa\",\n  \"date\": \"2027-12-31T19:00:00+07:00\",\n  \"capacity\": 200,\n  \"price\": 1800000,\n  \"tier\": \"STANDARD\",\n  \"status\": \"open\",\n  \"seatingEnabled\": true\n}"
+                },
+                "url": "{{base_url}}/events"
+            }
+        },
+        {
+            "name": "08 - Cap nhat su kien",
+            "request": {
+                "auth": {
+                    "type": "bearer",
+                    "bearer": [{
+                        "key": "token",
+                        "value": "{{admin_token}}",
+                        "type": "string"
+                    }]
+                },
+                "method": "PUT",
+                "header": [{
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"name\": \"REBEL FEST TEST UPDATED\",\n  \"description\": \"Đã cập nhật thông tin sự kiện\",\n  \"venue\": \"Nha Trang, Khánh Hòa\",\n  \"status\": \"open\"\n}"
+                },
+                "url": "{{base_url}}/events/{{test_event_id}}"
+            }
+        },
+        {
+            "name": "09 - Cap nhat hang ve",
+            "request": {
+                "auth": {
+                    "type": "bearer",
+                    "bearer": [{
+                        "key": "token",
+                        "value": "{{admin_token}}",
+                        "type": "string"
+                    }]
+                },
+                "method": "PUT",
+                "header": [{
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"ticketTypes\": [\n    {\n      \"name\": \"STANDARD\",\n      \"price\": 1800000,\n      \"capacity\": 80,\n      \"active\": true\n    },\n    {\n      \"name\": \"VIP\",\n      \"price\": 3500000,\n      \"capacity\": 60,\n      \"active\": true\n    },\n    {\n      \"name\": \"PREMIUM\",\n      \"price\": 6500000,\n      \"capacity\": 40,\n      \"active\": true\n    },\n    {\n      \"name\": \"THE ONE\",\n      \"price\": 12500000,\n      \"capacity\": 20,\n      \"active\": true\n    }\n  ]\n}"
+                },
+                "url": "{{base_url}}/events/{{test_event_id}}/ticket-types"
+            }
+        },
+        {
+            "name": "10 - Dang ky nhan ve",
+            "event": [{
+                "listen": "test",
+                "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                        "if (pm.response.code === 200 || pm.response.code === 201) {",
+                        "    const data = pm.response.json();",
+                        "    const ticket = data.ticket || data;",
+                        "    if (ticket._id) {",
+                        "        pm.collectionVariables.set('ticket_id', ticket._id);",
+                        "    }",
+                        "    if (ticket.code) {",
+                        "        pm.collectionVariables.set('ticket_code', ticket.code);",
+                        "    }",
+                        "}"
+                    ]
+                }
+            }],
+            "request": {
+                "auth": {
+                    "type": "bearer",
+                    "bearer": [{
+                        "key": "token",
+                        "value": "{{customer_token}}",
+                        "type": "string"
+                    }]
+                },
+                "method": "POST",
+                "header": [{
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"tier\": \"STANDARD\",\n  \"quantity\": 1\n}"
+                },
+                "url": "{{base_url}}/events/{{event_id}}/book",
+                "description": "Dang ky ve dien tu QR, thanh toan gia lap."
+            }
+        },
+        {
+            "name": "11 - Danh sach ve cua toi",
+            "request": {
+                "auth": {
+                    "type": "bearer",
+                    "bearer": [{
+                        "key": "token",
+                        "value": "{{customer_token}}",
+                        "type": "string"
+                    }]
+                },
+                "method": "GET",
+                "url": "{{base_url}}/tickets"
+            }
+        },
+        {
+            "name": "12 - Huy ve",
+            "request": {
+                "auth": {
+                    "type": "bearer",
+                    "bearer": [{
+                        "key": "token",
+                        "value": "{{customer_token}}",
+                        "type": "string"
+                    }]
+                },
+                "method": "PUT",
+                "url": "{{base_url}}/tickets/{{ticket_id}}/cancel",
+                "description": "Huy ve hop le cua khach hang truoc khi su kien dien ra."
+            }
+        },
+        {
+            "name": "13 - Check-in ve QR",
+            "request": {
+                "auth": {
+                    "type": "bearer",
+                    "bearer": [{
+                        "key": "token",
+                        "value": "{{admin_token}}",
+                        "type": "string"
+                    }]
+                },
+                "method": "POST",
+                "header": [{
+                    "key": "Content-Type",
+                    "value": "application/json"
+                }],
+                "body": {
+                    "mode": "raw",
+                    "raw": "{\n  \"code\": \"{{ticket_code}}\"\n}"
+                },
+                "url": "{{base_url}}/checkin",
+                "description": "Xac thuc ve QR chua su dung. Can tao ve moi neu ve truoc do da bi huy."
+            }
+        },
+        {
+            "name": "14 - Lich su check-in",
+            "request": {
+                "auth": {
+                    "type": "bearer",
+                    "bearer": [{
+                        "key": "token",
+                        "value": "{{admin_token}}",
+                        "type": "string"
+                    }]
+                },
+                "method": "GET",
+                "url": "{{base_url}}/checkin/history"
+            }
+        },
+        {
+            "name": "15 - Thong ke Dashboard",
+            "request": {
+                "auth": {
+                    "type": "bearer",
+                    "bearer": [{
+                        "key": "token",
+                        "value": "{{admin_token}}",
+                        "type": "string"
+                    }]
+                },
+                "method": "GET",
+                "url": "{{base_url}}/stats"
+            }
+        },
+        {
+            "name": "16 - Danh sach khach tham du",
+            "request": {
+                "auth": {
+                    "type": "bearer",
+                    "bearer": [{
+                        "key": "token",
+                        "value": "{{admin_token}}",
+                        "type": "string"
+                    }]
+                },
+                "method": "GET",
+                "url": "{{base_url}}/guests"
+            }
+        },
+        {
+            "name": "17 - Xoa su kien",
+            "request": {
+                "auth": {
+                    "type": "bearer",
+                    "bearer": [{
+                        "key": "token",
+                        "value": "{{admin_token}}",
+                        "type": "string"
+                    }]
+                },
+                "method": "DELETE",
+                "url": "{{base_url}}/events/{{test_event_id}}",
+                "description": "Chi xoa su kien kiem thu chua phat sinh ve."
+            }
+        }
+    ]
+}
