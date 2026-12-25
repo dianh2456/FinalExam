@@ -1,18 +1,20 @@
 {
-    "name": "eventpass-x-mobile",
-    "version": "1.0.0",
-    "private": true,
-    "main": "expo/AppEntry",
-    "scripts": {
-        "start": "expo start",
-        "android": "expo start --android"
-    },
-    "dependencies": {
-        "expo": "~54.0.0",
-        "react": "19.1.0",
-        "react-native": "0.81.5",
-        "expo-camera": "~17.0.0",
-        "react-native-svg": "15.12.1",
-        "react-native-qrcode-svg": "^6.3.15"
-    }
+  "name": "eventpass-x-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "main": "expo/AppEntry",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android"
+  },
+  "dependencies": {
+    "expo": "~54.0.0",
+    "expo-camera": "~17.0.0",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "react-native": "0.81.5",
+    "react-native-qrcode-svg": "^6.3.15",
+    "react-native-svg": "15.12.1",
+    "react-native-web": "^0.21.0"
+  }
 }
