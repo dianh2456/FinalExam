@@ -1,643 +1,479 @@
-
-# DỰ ÁN KẾT THÚC MÔN NODEJS VÀ REACT NATIVE
-
+# DỰ ÁN CUỐI MÔN
 # EVENTPASS X — LUXE REBEL
 
 ## HỆ THỐNG QUẢN LÝ SỰ KIỆN VÀ VÉ ĐIỆN TỬ
 
-> BREAK THE RULES. BE YOUR OWN ICON.
->
-> NO LABEL. NO LIMIT. NO RULES.
+### NodeJS – Express – MongoDB – REST API
+### React Native (Expo) – Website HTML/CSS/JS/EJS
+
+> Một sinh viên – Một hệ thống – Hai nền tảng.
+
+Website dùng để quản trị sự kiện, hạng vé, khách tham dự
+và thống kê hoạt động.
+
+Ứng dụng Android hỗ trợ khách hàng khám phá sự kiện,
+đăng ký nhận vé điện tử, xem lịch và xuất trình mã QR.
+
+Hai nền tảng sử dụng cùng máy chủ, cùng cơ sở dữ liệu
+MongoDB và cùng hệ thống tài khoản.
+
+Hai môn học được đánh giá độc lập.
 
 ---
 
-## THÔNG TIN DỰ ÁN
+## THÔNG TIN SINH VIÊN
 
-| Thông tin | Nội dung |
+| Nội dung | Thông tin |
 |---|---|
-| Sinh viên thực hiện | Nguyễn Lê Duy Anh |
+| Họ và tên | Nguyễn Lê Duy Anh |
 | Lớp | CD-CNTT18A |
 | Mã sinh viên | CD-CNTT18A03 |
-| Chủ đề | 33 - Event Ticket |
+| Chủ đề | 33 – Event Ticket |
 | Tên hệ thống | EVENTPASS X |
-| Phiên bản | LUXE REBEL 1.0.0 |
-| Học phần | Lập trình NodeJS và Lập trình di động |
-| Nền tảng | Website và Android |
-| Backend | NodeJS - ExpressJS |
-| Database | MongoDB Atlas |
-| Mobile | React Native - Expo |
-| Hosting | Render |
+| Phiên bản | LUXE REBEL |
 | Năm thực hiện | 2026 |
-
-Một sinh viên - Một hệ thống - Hai nền tảng.
-
-Website và Android sử dụng chung máy chủ REST API, chung cơ sở dữ liệu MongoDB và chung hệ thống tài khoản.
-
-Hai học phần được đánh giá độc lập.
 
 ---
 
 # PHẦN 01. PHÂN TÍCH BÀI TOÁN THỰC TẾ
 
-## 1.1. Đặt vấn đề
+## 1.1. Bối cảnh
 
-Trong lĩnh vực tổ chức sự kiện âm nhạc, thời trang và nghệ thuật, việc quản lý thông tin sự kiện, khách tham dự và vé vào cửa là một công việc quan trọng.
+Các đơn vị tổ chức sự kiện thường phải quản lý nhiều
+chương trình, thông tin khách hàng, số lượng vé,
+hạng vé và danh sách khách tham dự.
 
-Nếu sử dụng phương pháp quản lý thủ công bằng giấy tờ, bảng tính hoặc tin nhắn, đơn vị tổ chức có thể gặp các vấn đề:
+Nếu sử dụng bảng tính hoặc tin nhắn rời rạc,
+người quản lý có thể gặp các vấn đề:
 
-- Khó quản lý nhiều sự kiện cùng lúc.
-- Trùng lặp thông tin khách tham dự.
-- Khó kiểm soát số lượng vé đã đăng ký.
-- Phát hành vé vượt quá sức chứa.
-- Vé có thể bị sử dụng nhiều lần.
-- Khó thống kê doanh thu.
-- Khó theo dõi lịch sử khách tham dự.
-- Khách hàng mất thời gian đăng ký và nhận vé.
-- Dữ liệu giữa các bộ phận không được đồng bộ.
+- Khó kiểm soát số lượng vé đã bán.
+- Khó cập nhật số lượng vé còn lại.
+- Trùng lặp hoặc thất lạc thông tin khách hàng.
+- Không kiểm soát được vé đã sử dụng.
+- Khó tổng hợp doanh thu.
+- Dữ liệu giữa các bộ phận không đồng nhất.
 
-EVENTPASS X được xây dựng nhằm giải quyết những vấn đề trên bằng hệ thống quản lý sự kiện và vé điện tử tập trung.
+EVENTPASS X được xây dựng nhằm giải quyết các vấn đề
+trên thông qua hệ thống quản lý tập trung.
 
-## 1.2. Giải pháp đề xuất
+## 1.2. Mục tiêu dự án
 
-Xây dựng hệ thống gồm hai nền tảng:
-
-### Website quản lý
-
-Hỗ trợ quản trị viên quản lý sự kiện, hạng vé, khách tham dự, xác thực vé và theo dõi số liệu thống kê.
-
-### Ứng dụng Android
-
-Hỗ trợ khách hàng khám phá sự kiện, đăng ký nhận vé, quản lý vé điện tử, xem lịch sự kiện và xuất trình mã QR.
-
-Nhân viên và quản trị viên có thể sử dụng chức năng kiểm tra vé trên ứng dụng.
-
-## 1.3. Mục tiêu dự án
-
-- Xây dựng Backend theo mô hình MVC.
-- Xây dựng REST API sử dụng JSON.
-- Quản lý dữ liệu bằng MongoDB.
-- Xây dựng hệ thống xác thực và phân quyền.
-- Quản lý thông tin sự kiện.
-- Quản lý sức chứa và các hạng vé.
-- Đăng ký nhận vé điện tử.
-- Sinh mã QR cho từng vé.
-- Kiểm tra trạng thái vé.
-- Ngăn sử dụng lại vé đã check-in.
-- Thống kê số lượng vé và doanh thu giả lập.
-- Đồng bộ dữ liệu Website và Android.
-- Triển khai hệ thống trên Internet bằng HTTPS.
+- Xây dựng Website quản lý sự kiện.
+- Xây dựng ứng dụng Android bằng React Native.
+- Xây dựng Backend NodeJS theo mô hình MVC.
+- Thiết kế REST API phục vụ hai nền tảng.
+- Sử dụng MongoDB để lưu trữ dữ liệu.
+- Xác thực và phân quyền người dùng.
+- Quản lý số lượng vé theo sức chứa.
+- Tạo vé điện tử có mã QR.
+- Hỗ trợ kiểm tra và xác nhận khách tham dự.
+- Đồng bộ dữ liệu Website và Mobile.
+- Triển khai Backend trực tuyến bằng HTTPS.
 - Build ứng dụng Android dưới dạng APK.
 
-## 1.4. Phạm vi và giới hạn
+## 1.3. Đối tượng sử dụng
 
-Dự án phục vụ mục đích học tập.
+### Quản trị viên
 
-- Sử dụng dữ liệu sự kiện mô phỏng.
-- Không thực hiện thanh toán thật.
-- Không tích hợp ngân hàng hoặc ví điện tử.
-- Không yêu cầu thiết bị quét mã chuyên dụng.
-- Sử dụng camera của thiết bị di động để hỗ trợ quét QR.
-- Không đại diện cho nghệ sĩ hoặc đơn vị tổ chức sự kiện thật.
-- Các mức giá chỉ phục vụ mô phỏng nghiệp vụ.
+Quản lý toàn bộ sự kiện, hạng vé, sức chứa,
+khách tham dự và thống kê.
 
-## 1.5. Đối tượng sử dụng
+### Nhân viên
 
-| Đối tượng | Nhu cầu |
-|---|---|
-| Quản trị viên | Quản lý toàn bộ hệ thống sự kiện |
-| Nhân viên | Kiểm tra vé và xác nhận khách tham dự |
-| Khách hàng | Khám phá sự kiện và đăng ký nhận vé |
+Kiểm tra tính hợp lệ của vé điện tử,
+quét mã QR và xác nhận check-in.
 
-## 1.6. Lợi ích của hệ thống
+### Khách hàng
+
+Tìm kiếm sự kiện, đăng ký nhận vé,
+xem ví điện tử và lịch sự kiện cá nhân.
+
+## 1.4. Lợi ích của hệ thống
 
 - Giảm thao tác quản lý thủ công.
-- Hạn chế sai sót dữ liệu.
-- Kiểm soát số lượng vé.
-- Hỗ trợ xác thực vé nhanh chóng.
-- Tập trung dữ liệu trên một hệ thống.
-- Hỗ trợ truy cập từ nhiều thiết bị.
-- Nâng cao trải nghiệm khách hàng.
+- Hạn chế đăng ký vượt sức chứa.
+- Giảm nguy cơ sử dụng lại vé.
+- Tập trung dữ liệu trên một máy chủ.
+- Hỗ trợ truy cập trên nhiều nền tảng.
+- Cung cấp thông tin thống kê cho quản trị viên.
 
-## 1.7. Chuẩn đầu ra của dự án
+## 1.5. Phạm vi và giới hạn
 
-| NodeJS và Website | React Native và Android |
-|---|---|
-| Mô hình MVC | Tối thiểu 5 màn hình chức năng |
-| Tối thiểu 3 collection nghiệp vụ | Component, Props, State, Hooks |
-| CRUD, tìm kiếm và lọc | Điều hướng màn hình |
-| Tối thiểu 15 REST API | Tích hợp REST API |
-| Xác thực và phân quyền | Đăng nhập và phân quyền |
-| Tối thiểu 5 trang chức năng | Thao tác nghiệp vụ vé |
-| Kiểm thử Postman | Xử lý trạng thái giao diện |
-| Triển khai HTTPS | Tính năng camera |
-| README.md và DOC.md | Build APK và kiểm thử |
+Dự án sử dụng dữ liệu sự kiện giả lập phục vụ học tập.
+
+Không yêu cầu:
+
+- Thanh toán ngân hàng thật.
+- Cổng thanh toán trả phí.
+- Phát hành vé thương mại thật.
+- Tổ chức sự kiện thực tế.
+- Thiết bị quét QR chuyên dụng.
+- Dịch vụ bên ngoài có trả phí.
+
+Tên nghệ sĩ, hình ảnh và phong cách nghệ thuật
+chỉ được sử dụng làm cảm hứng thiết kế.
+
+EVENTPASS X không phải đơn vị tổ chức sự kiện
+chính thức của bất kỳ nghệ sĩ nào.
 
 ---
 
-# PHẦN 02. VAI TRÒ VÀ PHÂN QUYỀN
+# PHẦN 02. VAI TRÒ, LUỒNG HOẠT ĐỘNG VÀ TRẠNG THÁI
 
-## 2.1. ADMIN - Quản trị viên
+## 2.1. Vai trò và trách nhiệm
 
-Quản trị viên chịu trách nhiệm quản lý hệ thống.
+| Vai trò | Quyền và trách nhiệm |
+|---|---|
+| ADMIN | CRUD sự kiện, quản lý hạng vé, sức chứa, khách tham dự, thống kê, kiểm tra vé và xem lịch sử check-in |
+| STAFF | Đăng nhập, kiểm tra mã vé và xác nhận check-in |
+| CUSTOMER | Đăng ký, đăng nhập, xem sự kiện, đăng ký vé, xem vé QR, hủy vé của mình và xem lịch sự kiện |
 
-Các chức năng:
+## 2.2. Ma trận phân quyền
 
-- Đăng nhập hệ thống.
-- Xem Dashboard.
-- Xem danh sách sự kiện.
-- Tìm kiếm và lọc sự kiện.
-- Thêm sự kiện.
-- Cập nhật sự kiện.
-- Xóa sự kiện khi không có dữ liệu vé liên kết.
-- Quản lý sức chứa.
-- Cập nhật giá và số lượng từng hạng vé.
-- Xem danh sách khách tham dự.
-- Kiểm tra mã vé.
-- Xem lịch sử check-in.
-- Thống kê doanh thu giả lập.
-
-## 2.2. STAFF - Nhân viên
-
-Nhân viên chịu trách nhiệm kiểm tra vé tại sự kiện.
-
-Các chức năng:
-
-- Đăng nhập hệ thống.
-- Xem thông tin sự kiện.
-- Mở giao diện X-SCAN.
-- Sử dụng camera để quét mã QR.
-- Nhập mã vé thủ công.
-- Xác thực vé.
-- Kiểm tra trạng thái vé.
-
-Nhân viên không được phép thực hiện các API quản trị sự kiện dành riêng cho ADMIN.
-
-## 2.3. CUSTOMER - Khách hàng
-
-Khách hàng sử dụng Website hoặc ứng dụng di động để tham gia sự kiện.
-
-Các chức năng:
-
-- Đăng ký tài khoản.
-- Đăng nhập.
-- Khám phá sự kiện.
-- Tìm kiếm theo tên.
-- Lọc theo danh mục.
-- Xem chi tiết sự kiện.
-- Đăng ký nhận vé.
-- Xem ví vé điện tử.
-- Hiển thị mã QR.
-- Hủy vé theo điều kiện.
-- Xem lịch sự kiện.
-- Xem thông tin cá nhân.
-- Đăng xuất.
-
-## 2.4. Bảng phân quyền
-
-| Chức năng | ADMIN | STAFF | CUSTOMER |
+| Chức năng | Admin | Staff | Customer |
 |---|:---:|:---:|:---:|
 | Đăng nhập | Có | Có | Có |
 | Xem sự kiện | Có | Có | Có |
-| Tìm kiếm sự kiện | Có | Có | Có |
-| Thêm sự kiện | Có | Không | Không |
+| Tạo sự kiện | Có | Không | Không |
 | Sửa sự kiện | Có | Không | Không |
 | Xóa sự kiện | Có | Không | Không |
 | Quản lý hạng vé | Có | Không | Không |
-| Đăng ký nhận vé | Không | Không | Có |
-| Xem vé của mình | Có | Có | Có |
+| Đăng ký vé | Không | Không | Có |
+| Xem vé cá nhân | Có | Có | Có |
 | Hủy vé cá nhân | Không | Không | Có |
-| Xác thực QR | Có | Có | Không |
+| Check-in | Có | Có | Không |
 | Xem lịch sử check-in | Có | Không | Không |
+| Xem thống kê | Có | Không | Không |
 | Xem khách tham dự | Có | Không | Không |
-| Thống kê doanh thu | Có | Không | Không |
 
-Quyền truy cập được kiểm tra tại Backend, không chỉ dựa vào việc ẩn hoặc hiện nút trên giao diện.
-
-## 2.5. Sơ đồ Use Case
-
-```mermaid
-flowchart LR
-    A[ADMIN]
-    S[STAFF]
-    C[CUSTOMER]
-
-    A --> D[Dashboard]
-    A --> E[Quản lý sự kiện]
-    A --> T[Quản lý hạng vé]
-    A --> G[Danh sách khách]
-    A --> H[Lịch sử check-in]
-    A --> Q[Xác thực vé QR]
-
-    S --> Q
-
-    C --> L[Khám phá sự kiện]
-    C --> B[Đăng ký nhận vé]
-    C --> W[Ví vé điện tử]
-    C --> R[Hủy vé]
-    C --> P[Thông tin cá nhân]
-```
-
----
-
-# PHẦN 03. LUỒNG NGHIỆP VỤ VÀ XỬ LÝ DỮ LIỆU
-
-## 3.1. Luồng nghiệp vụ tổng quát
+## 2.3. Luồng nghiệp vụ chính
 
 ```mermaid
 flowchart TD
-    A[Admin tạo sự kiện trên Website]
-    B[Lưu sự kiện vào MongoDB]
-    C[Khách hàng xem sự kiện trên Mobile]
-    D[Khách hàng đăng ký nhận vé]
-    E[Backend kiểm tra sức chứa]
-    F[Tạo vé điện tử và mã QR]
-    G[Khách hàng xuất trình vé]
-    H[Admin hoặc Staff kiểm tra vé]
-    I[Đổi trạng thái vé thành used]
-    J[Cập nhật lịch sử và Dashboard]
-
-    A --> B --> C --> D --> E
-    E --> F --> G --> H --> I --> J
+    A[Admin tạo sự kiện] --> B[Lưu sự kiện vào MongoDB]
+    B --> C[Khách hàng xem sự kiện trên Mobile]
+    C --> D[Khách hàng đăng ký vé]
+    D --> E{Kiểm tra sức chứa}
+    E -->|Còn vé| F[Tạo vé điện tử]
+    E -->|Không đủ vé| G[Thông báo từ chối]
+    F --> H[Cập nhật số lượng vé đã bán]
+    H --> I[Hiển thị vé trong ví điện tử]
+    I --> J[Nhân viên kiểm tra mã QR]
+    J --> K{Vé hợp lệ?}
+    K -->|Có| L[Check-in thành công]
+    K -->|Không| M[Từ chối check-in]
+    L --> N[Cập nhật Website quản trị]
 ```
 
-## 3.2. Luồng đăng ký tài khoản
+## 2.4. Nguồn dữ liệu
 
-Nguồn dữ liệu:
+- Thông tin sự kiện do Admin nhập.
+- Thông tin tài khoản do người dùng đăng ký
+  hoặc được khởi tạo bằng dữ liệu mẫu.
+- Vé điện tử được tạo khi đăng ký thành công.
+- Nhật ký check-in được tạo khi kiểm tra vé.
+- Thống kê được tổng hợp từ MongoDB.
 
-- Họ tên.
-- Email.
-- Số điện thoại.
-- Mật khẩu.
+Mọi thao tác đều thông qua REST API.
 
-Quy trình:
+Website và Mobile đọc lại dữ liệu từ máy chủ
+sau khi thực hiện thao tác.
 
-1. Khách hàng nhập thông tin đăng ký.
-2. Giao diện gửi dữ liệu đến REST API.
-3. Backend kiểm tra dữ liệu.
-4. Kiểm tra email đã tồn tại.
-5. Băm mật khẩu bằng bcryptjs.
-6. Tạo tài khoản với vai trò customer.
-7. Lưu dữ liệu vào collection users.
-8. Trả kết quả đăng ký.
-
-## 3.3. Luồng đăng nhập
-
-```mermaid
-sequenceDiagram
-    participant U as Người dùng
-    participant UI as Website hoặc Mobile
-    participant API as Express API
-    participant DB as MongoDB
-
-    U->>UI: Nhập email và mật khẩu
-    UI->>API: POST /api/auth/login
-    API->>DB: Tìm tài khoản
-    DB-->>API: Thông tin tài khoản
-    API->>API: Kiểm tra mật khẩu
-    API->>API: Tạo JWT
-    API-->>UI: Token và vai trò
-    UI-->>U: Hiển thị giao diện phù hợp
-```
-
-JWT được sử dụng để xác thực các yêu cầu tiếp theo.
-
-## 3.4. Luồng quản lý sự kiện
-
-1. Admin đăng nhập Website.
-2. Mở chức năng quản lý sự kiện.
-3. Nhập thông tin sự kiện.
-4. Nhập sức chứa và giá vé.
-5. Backend kiểm tra dữ liệu.
-6. Lưu sự kiện vào MongoDB.
-7. Website tải lại danh sách.
-8. Mobile tải dữ liệu từ cùng API.
-
-## 3.5. Luồng đăng ký nhận vé
-
-1. Khách hàng mở danh sách sự kiện.
-2. Chọn sự kiện muốn tham gia.
-3. Xem thông tin và giá vé.
-4. Nhấn đăng ký nhận vé.
-5. Xác nhận đăng ký.
-6. Backend kiểm tra tài khoản.
-7. Kiểm tra trạng thái và thời gian sự kiện.
-8. Kiểm tra số lượng vé còn lại.
-9. Cập nhật số lượng vé đã đăng ký.
-10. Tạo mã vé duy nhất.
-11. Lưu vé vào collection tickets.
-12. Trả kết quả thành công.
-13. Hiển thị vé trong ví điện tử.
-
-## 3.6. Luồng xác thực vé QR
-
-```mermaid
-flowchart TD
-    A[Nhân viên mở X-SCAN]
-    B[Quét QR hoặc nhập mã]
-    C[POST /api/checkin]
-    D{Mã vé tồn tại?}
-    E{Vé có trạng thái valid?}
-    F[Cập nhật used]
-    G[Lưu lịch sử check-in]
-    H[Thông báo thành công]
-    I[Thông báo vé không tồn tại]
-    J[Thông báo vé không hợp lệ]
-
-    A --> B --> C --> D
-    D -->|Có| E
-    D -->|Không| I
-    E -->|Có| F --> G --> H
-    E -->|Không| J
-```
-
-## 3.7. Luồng hủy vé
-
-- Khách hàng chọn vé của mình.
-- Gửi yêu cầu hủy vé.
-- Backend kiểm tra quyền sở hữu.
-- Kiểm tra vé chưa sử dụng.
-- Kiểm tra sự kiện chưa diễn ra.
-- Chuyển trạng thái sang cancelled.
-- Cập nhật lại số lượng vé.
-- Hiển thị trạng thái mới.
-
-## 3.8. Trạng thái sự kiện
+## 2.5. Trạng thái sự kiện
 
 | Trạng thái | Ý nghĩa |
 |---|---|
 | open | Sự kiện đang mở đăng ký |
 | closed | Sự kiện đã đóng đăng ký |
 
-Khả năng đăng ký còn phụ thuộc vào thời gian diễn ra và số lượng vé còn lại.
+Các điều kiện hết vé hoặc đã qua ngày tổ chức
+được xác định từ sức chứa, số vé đã bán và ngày sự kiện.
 
-## 3.9. Trạng thái vé
+## 2.6. Trạng thái vé
 
 | Trạng thái | Ý nghĩa |
 |---|---|
 | valid | Vé hợp lệ, chưa sử dụng |
-| used | Vé đã được xác thực |
+| used | Vé đã check-in |
 | cancelled | Vé đã hủy |
 
 ```mermaid
 stateDiagram-v2
     [*] --> valid: Đăng ký thành công
     valid --> used: Check-in
-    valid --> cancelled: Hủy vé hợp lệ
+    valid --> cancelled: Hủy vé
     used --> [*]
     cancelled --> [*]
 ```
 
-## 3.10. Quy tắc nghiệp vụ
+## 2.7. Quy tắc chuyển trạng thái
 
-- Email tài khoản không được trùng.
-- Mỗi vé có một mã duy nhất.
-- Không phát hành vé vượt quá sức chứa.
-- Số vé đã đăng ký không vượt số lượng của hạng vé.
-- Không đăng ký sự kiện đã đóng hoặc đã qua thời gian diễn ra.
-- Chỉ chủ sở hữu được hủy vé của mình.
-- Không hủy vé đã sử dụng.
-- Không check-in lại vé đã sử dụng.
-- Không check-in vé đã hủy.
-- Không xóa sự kiện đang có vé liên kết.
-- Chỉ ADMIN được quản lý sự kiện và hạng vé.
-- ADMIN và STAFF được xác thực vé.
-- Giá vé do Backend xác định.
-- Không tin tưởng vai trò hoặc giá vé do client tự cung cấp.
+| Từ trạng thái | Sang trạng thái | Điều kiện |
+|---|---|---|
+| Chưa có vé | valid | Sự kiện còn mở, còn vé và chưa diễn ra |
+| valid | used | Admin hoặc Staff xác nhận check-in |
+| valid | cancelled | Chủ sở hữu hủy trước khi sự kiện diễn ra |
+| used | Không đổi | Không được sử dụng lại hoặc hủy |
+| cancelled | Không đổi | Không được check-in |
+
+## 2.8. Quy tắc nghiệp vụ
+
+- Không cho đăng ký vượt sức chứa.
+- Không cho đăng ký sự kiện đã đóng.
+- Không cho đăng ký sự kiện đã qua ngày tổ chức.
+- Số lượng vé đăng ký phải hợp lệ.
+- Mỗi vé có một mã định danh riêng.
+- Vé đã check-in không được sử dụng lại.
+- Vé đã hủy không được check-in.
+- Khách hàng chỉ được hủy vé của mình.
+- Không xóa sự kiện đã có dữ liệu vé liên kết.
+- Mật khẩu được lưu dưới dạng mã băm.
+- API quản trị yêu cầu đúng quyền truy cập.
 
 ---
 
-# PHẦN 04. DANH SÁCH CHỨC NĂNG WEBSITE VÀ ANDROID
+# PHẦN 03. DANH SÁCH CHỨC NĂNG VÀ ĐIỀU HƯỚNG
 
-## 4.1. Website quản trị
+Hai giao diện bổ trợ nhau và sử dụng chung Backend.
 
-Website được xây dựng bằng EJS, HTML, CSS và JavaScript.
+## 3.1. Chức năng Website
 
-Giao diện quản trị sử dụng thanh điều hướng và các khu vực chức năng trong cùng trang quản lý.
-
-| STT | Khu vực chức năng | Vai trò | Nội dung |
-|---|---|---|---|
-| 1 | Dashboard | ADMIN | Thống kê sự kiện, vé, doanh thu |
-| 2 | Quản lý sự kiện | ADMIN | Danh sách, tìm kiếm, lọc |
-| 3 | Biểu mẫu sự kiện | ADMIN | Thêm, sửa thông tin |
-| 4 | Quản lý hạng vé | ADMIN | Giá, sức chứa, số vé |
-| 5 | Khách tham dự | ADMIN | Danh sách khách và vé |
-| 6 | Check-in | ADMIN/STAFF | Xác thực mã vé |
-| 7 | Tài khoản | Người dùng | Thông tin và đăng xuất |
-
-Các khu vực trên không nhất thiết là các URL độc lập. Việc nghiệm thu tiêu chí tối thiểu 5 trang chức năng cần đối chiếu với giao diện thực tế.
-
-## 4.2. Website khách hàng
-
-| Chức năng | Nội dung |
-|---|---|
-| Đăng ký | Tạo tài khoản |
-| Đăng nhập | Xác thực tài khoản |
-| Khám phá | Danh sách sự kiện |
-| Chi tiết | Thông tin sự kiện |
-| Đăng ký vé | Chọn vé và xác nhận |
-| Ví điện tử | Quản lý vé và QR |
-| Cá nhân | Thông tin tài khoản |
-
-## 4.3. Ứng dụng Android
-
-| STT | Màn hình | Chức năng |
+| Trang chức năng | Vai trò | Nội dung |
 |---|---|---|
-| 1 | Login | Đăng nhập |
-| 2 | X-DISCOVER | Khám phá sự kiện |
-| 3 | Event Detail | Xem chi tiết |
-| 4 | X-WALLET | Ví vé điện tử |
-| 5 | Calendar | Lịch sự kiện |
-| 6 | X-PROFILE | Thông tin cá nhân |
-| 7 | X-SCAN | Kiểm tra vé QR |
+| Tổng quan | Admin | Thống kê sự kiện, vé, khách hàng và doanh thu |
+| Quản lý sự kiện | Admin | Danh sách, tìm kiếm, lọc, chỉnh sửa và xóa |
+| Tạo sự kiện | Admin | Nhập thông tin và cấu hình sự kiện |
+| Chỉnh sửa sự kiện | Admin | Cập nhật nội dung, giá và hạng vé |
+| Khách tham dự | Admin | Xem thông tin khách hàng và trạng thái vé |
+| Kiểm tra vé | Admin, Staff | Xác thực mã vé và check-in |
+| Tài khoản | Người dùng | Xem thông tin tài khoản |
+| Khám phá sự kiện | Customer | Xem danh sách và chi tiết sự kiện |
+| Ví điện tử | Customer | Xem vé đã đăng ký và mã QR |
 
-## 4.4. Điều hướng Android
+Các mục quản trị được tổ chức thành các màn hình
+chức năng trong giao diện Website EJS kết hợp JavaScript.
+
+Đăng nhập và đăng ký là các trang bổ sung.
+
+## 3.2. Chức năng Android
+
+| Màn hình | Chức năng |
+|---|---|
+| Login | Đăng nhập |
+| Register | Đăng ký tài khoản |
+| Home | Khám phá danh sách sự kiện |
+| EventDetail | Xem thông tin chi tiết |
+| Booking | Xác nhận đăng ký vé |
+| Wallet | Xem vé điện tử và mã QR |
+| Calendar | Xem lịch sự kiện |
+| Profile | Xem thông tin tài khoản |
+| Scanner | Camera kiểm tra vé và nhập mã vé |
+
+## 3.3. Điều hướng Website
 
 ```mermaid
 flowchart TD
-    A[Login]
-    B[Khám phá]
-    C[Chi tiết sự kiện]
-    D[Xác nhận đăng ký]
-    E[Ví vé điện tử]
-    F[Mã QR]
-    G[Lịch sự kiện]
-    H[Cá nhân]
-    I[X-SCAN]
-
-    A --> B
-    B --> C --> D --> E
-    E --> F
-    B --> G
-    B --> H
-    A -->|ADMIN hoặc STAFF| I
-    H -->|Đăng xuất| A
+    A[Đăng nhập] --> B{Vai trò}
+    B -->|Admin| C[Dashboard]
+    C --> D[Quản lý sự kiện]
+    C --> E[Tạo và sửa sự kiện]
+    C --> F[Khách tham dự]
+    C --> G[Kiểm tra vé]
+    C --> H[Tài khoản]
+    B -->|Staff| G
+    B -->|Customer| I[Khám phá sự kiện]
+    I --> J[Chi tiết sự kiện]
+    J --> K[Đăng ký vé]
+    K --> L[Ví điện tử]
 ```
 
-## 4.5. Phân công chức năng giữa hai nền tảng
+## 3.4. Điều hướng Mobile
 
-Website tập trung vào:
+```mermaid
+flowchart TD
+    A[Login] --> B{Vai trò}
+    A --> R[Register]
+    R --> A
+    B -->|Customer| C[Home]
+    C --> D[Event Detail]
+    D --> E[Booking]
+    E --> F[Wallet]
+    C --> F
+    C --> G[Calendar]
+    C --> H[Profile]
+    B -->|Admin hoặc Staff| I[Scanner]
+    I --> J[Kết quả check-in]
+    H --> A
+```
 
-- Quản lý sự kiện.
-- Quản lý hạng vé.
-- Theo dõi khách tham dự.
-- Thống kê và quản trị.
+## 3.5. Thiết kế giao diện
 
-Android tập trung vào:
+Phong cách thiết kế: LUXE REBEL.
 
-- Khám phá sự kiện.
-- Đăng ký nhận vé.
-- Quản lý vé cá nhân.
-- Xem lịch.
-- Hiển thị và kiểm tra QR.
+Kết hợp thời trang đường phố, nghệ thuật graffiti,
+âm nhạc và phong cách cao cấp.
 
-Hai nền tảng bổ trợ nhau và sử dụng cùng một nguồn dữ liệu.
+| Màu sắc | Mã HEX |
+|---|---|
+| Obsidian Black | #0A0A0A |
+| Daisy White | #F5F3EB |
+| Rebel Red | #E32636 |
+| Daisy Yellow | #FFD42A |
+| Champagne Gold | #BDA477 |
+| Chrome Silver | #C0C0C0 |
+| Electric Blue | #2454E6 |
 
-## 4.6. Đồng bộ dữ liệu hai chiều
+Nguyên tắc thiết kế:
 
-Website sang Mobile:
+- Giao diện thống nhất giữa Website và Mobile.
+- Nút thao tác rõ ràng.
+- Font chữ dễ đọc.
+- Phân nhóm thông tin theo chức năng.
+- Hiển thị trạng thái vé bằng nhãn.
+- Website hỗ trợ giao diện sáng và tối.
+- Giao diện thích nghi với kích thước màn hình.
 
-- Admin tạo hoặc cập nhật sự kiện.
-- MongoDB lưu dữ liệu.
-- Mobile tải lại danh sách từ REST API.
+## 3.6. Component, props, state và hooks
 
-Mobile sang Website:
+Ứng dụng React Native sử dụng:
 
-- Khách hàng đăng ký nhận vé.
-- Backend tạo vé và cập nhật số lượng.
-- Website tải lại Dashboard và danh sách khách.
+- Component để tổ chức các phần giao diện.
+- Props để truyền dữ liệu và hàm xử lý.
+- State để quản lý tài khoản, sự kiện và vé.
+- useState để cập nhật trạng thái.
+- useEffect để thực hiện các tác vụ tải dữ liệu.
+- useRef để quản lý tham chiếu cần thiết.
+- Fetch API để giao tiếp với Backend.
+- ActivityIndicator để biểu diễn trạng thái tải.
+- Alert để thông báo và xác nhận thao tác.
+- CameraView để hỗ trợ quét mã QR.
 
-Đồng bộ được thực hiện thông qua API và thao tác tải lại dữ liệu, không phải cơ chế WebSocket thời gian thực.
+Địa chỉ máy chủ được cấu hình trong mobile/config.js.
 
 ---
 
-# PHẦN 05. THIẾT KẾ CƠ SỞ DỮ LIỆU MONGODB
+# PHẦN 04. THIẾT KẾ CƠ SỞ DỮ LIỆU
 
-## 5.1. Tổng quan
+## 4.1. Tổng quan
 
-Tên Database: EventPassX.
+Tên cơ sở dữ liệu: EventPassX.
 
-Hệ thống sử dụng MongoDB Atlas để lưu trữ dữ liệu tập trung.
+Hệ quản trị: MongoDB Atlas.
 
-| Collection | Chức năng |
+| Collection | Vai trò |
 |---|---|
-| users | Quản lý tài khoản |
-| events | Quản lý sự kiện và hạng vé |
-| tickets | Quản lý vé điện tử |
-| logs | Lịch sử check-in |
-| notifications | Cấu trúc thông báo dự phòng |
-| waitlists | Cấu trúc danh sách chờ dự phòng |
+| users | Tài khoản và phân quyền |
+| events | Sự kiện và hạng vé |
+| tickets | Vé điện tử |
+| logs | Nhật ký kiểm tra vé |
+| waitlists | Mô hình danh sách chờ |
+| notifications | Mô hình thông báo |
 
-Ba collection nghiệp vụ chính là events, tickets và logs.
+Events, tickets và logs là ba collection nghiệp vụ chính,
+không tính users.
 
-Hai collection notifications và waitlists được chuẩn bị cho khả năng mở rộng, chưa triển khai đầy đủ chức năng trong phiên bản hiện tại.
+Waitlists và notifications được thiết kế mở rộng,
+chưa có đầy đủ REST API và giao diện sử dụng.
 
-## 5.2. Collection users
+## 4.2. Collection users
 
 | Trường | Kiểu dữ liệu | Ý nghĩa |
 |---|---|---|
-| _id | ObjectId | Khóa chính |
+| _id | ObjectId | Mã tài khoản |
 | name | String | Họ tên |
 | email | String | Email duy nhất |
 | password | String | Mật khẩu đã băm |
 | phone | String | Số điện thoại |
 | avatar | String | Ảnh đại diện |
-| role | String | admin/staff/customer |
-| active | Boolean | Trạng thái tài khoản |
+| role | String | admin, staff, customer |
+| active | Boolean | Trạng thái hoạt động |
 | lastLogin | Date | Lần đăng nhập gần nhất |
-| createdAt | Date | Ngày tạo |
-| updatedAt | Date | Ngày cập nhật |
 
-Ràng buộc:
-
-- Email không trùng.
-- Họ tên và email không được bỏ trống.
-- Mật khẩu đăng ký có tối thiểu 8 ký tự.
-- Không lưu mật khẩu dạng văn bản thuần.
-- Tài khoản đăng ký mới có vai trò customer.
-
-## 5.3. Collection events
+## 4.3. Collection events
 
 | Trường | Kiểu dữ liệu | Ý nghĩa |
 |---|---|---|
 | _id | ObjectId | Mã sự kiện |
 | name | String | Tên sự kiện |
 | category | String | Danh mục |
-| description | String | Mô tả |
-| fullDescription | String | Mô tả chi tiết |
+| description | String | Mô tả ngắn |
+| fullDescription | String | Giới thiệu đầy đủ |
 | venue | String | Địa điểm |
-| venueAddress | String | Địa chỉ |
-| date | Date | Thời gian diễn ra |
+| venueAddress | String | Địa chỉ chi tiết |
+| date | Date | Ngày tổ chức |
 | capacity | Number | Tổng sức chứa |
 | sold | Number | Số vé đã đăng ký |
 | price | Number | Giá vé |
-| tier | String | Hạng vé mặc định |
-| status | String | open/closed |
-| image | String | Ảnh sự kiện |
-| gallery | Array | Danh sách ảnh |
+| tier | String | Hạng vé |
+| status | String | open hoặc closed |
+| image | String | Đường dẫn hình ảnh |
+| song | String | Bài hát cảm hứng |
+| artist | String | Nghệ sĩ cảm hứng |
+| tagline | String | Thông điệp |
 | organizer | String | Đơn vị tổ chức |
-| tagline | String | Khẩu hiệu |
 | theme | String | Chủ đề |
-| schedule | Array | Lịch hoạt động |
-| dressCode | String | Quy định trang phục |
-| rules | Array | Nội quy |
+| duration | String | Thời lượng |
+| openingTime | String | Giờ mở cổng |
+| endingTime | String | Giờ kết thúc |
+| dressCode | String | Phong cách trang phục |
+| dressColors | Array | Bảng màu |
+| highlights | Array | Điểm nổi bật |
+| activities | Array | Hoạt động |
+| schedule | Array | Lịch trình |
+| rules | Array | Quy định |
+| faq | Array | Câu hỏi thường gặp |
+| gallery | Array | Thư viện ảnh |
+| tags | Array | Từ khóa |
 | ticketTypes | Array | Danh sách hạng vé |
-| seatingEnabled | Boolean | Bật quản lý hạng vé |
-| createdBy | ObjectId | Người tạo |
-| staff | Array | Nhân viên liên quan |
-| createdAt | Date | Ngày tạo |
-| updatedAt | Date | Ngày cập nhật |
+| seatingEnabled | Boolean | Bật phân chia hạng vé |
+| createdBy | ObjectId | Người tạo sự kiện |
 
-## 5.4. Cấu trúc ticketTypes
+## 4.4. Cấu trúc ticketTypes
 
-ticketTypes là mảng tài liệu con trong collection events.
+TicketTypes được nhúng trong collection events.
 
-| Trường | Kiểu | Ý nghĩa |
+| Trường | Kiểu dữ liệu | Ý nghĩa |
 |---|---|---|
 | _id | ObjectId | Mã hạng vé |
 | name | String | Tên hạng vé |
 | zone | String | Khu vực |
-| price | Number | Giá vé |
+| price | Number | Giá |
 | capacity | Number | Sức chứa |
-| sold | Number | Số vé đã đăng ký |
-| color | String | Màu nhận diện |
+| sold | Number | Số vé đã bán |
+| color | String | Màu hiển thị |
 | description | String | Mô tả |
 | benefits | Array | Quyền lợi |
-| active | Boolean | Trạng thái hoạt động |
+| active | Boolean | Trạng thái sử dụng |
 
-Các hạng vé:
+Hạng vé:
 
-| Hạng vé | Giá mẫu |
-|---|---:|
-| STANDARD | 1.800.000 VNĐ |
-| VIP | 3.500.000 VNĐ |
-| PREMIUM | 6.500.000 VNĐ |
-| THE ONE | 12.500.000 VNĐ |
+- STANDARD.
+- VIP.
+- PREMIUM.
+- THE ONE.
 
-Giá thực tế của từng sự kiện có thể được quản trị viên điều chỉnh.
+Khi bật phân chia hạng vé, tổng sức chứa các hạng
+phải phù hợp với sức chứa của sự kiện.
 
-## 5.5. Collection tickets
+## 4.5. Collection tickets
 
 | Trường | Kiểu dữ liệu | Ý nghĩa |
 |---|---|---|
-| _id | ObjectId | Mã bản ghi vé |
-| event | ObjectId | Tham chiếu events |
-| user | ObjectId | Tham chiếu users |
+| _id | ObjectId | Mã vé |
+| event | ObjectId | Tham chiếu sự kiện |
+| user | ObjectId | Tham chiếu khách hàng |
 | code | String | Mã vé duy nhất |
-| orderCode | String | Mã đơn đăng ký |
-| ticketTypeId | ObjectId | Mã hạng vé |
-| tier | String | Hạng vé |
-| zone | String | Khu vực |
 | price | Number | Giá tại thời điểm đăng ký |
-| status | String | valid/used/cancelled |
-| checkedAt | Date | Thời gian xác thực |
-| checkedBy | ObjectId | Người xác thực |
-| cancelledAt | Date | Thời gian hủy |
-| createdAt | Date | Ngày tạo |
-| updatedAt | Date | Ngày cập nhật |
+| tier | String | Hạng vé |
+| ticketTypeId | ObjectId | Mã hạng vé |
+| zone | String | Khu vực |
+| orderCode | String | Mã đơn đăng ký |
+| status | String | valid, used, cancelled |
+| checkedAt | Date | Thời điểm check-in |
+| checkedBy | ObjectId | Người check-in |
+| cancelledAt | Date | Thời điểm hủy |
 
-Giá vé được lưu tại thời điểm đăng ký để không phụ thuộc vào việc điều chỉnh giá sự kiện sau này.
-
-## 5.6. Collection logs
+## 4.6. Collection logs
 
 | Trường | Kiểu dữ liệu | Ý nghĩa |
 |---|---|---|
@@ -645,12 +481,28 @@ Giá vé được lưu tại thời điểm đăng ký để không phụ thuộ
 | ticket | ObjectId | Vé được kiểm tra |
 | staff | ObjectId | Người kiểm tra |
 | event | ObjectId | Sự kiện |
-| action | String | Loại thao tác |
-| result | String | success/failed |
+| action | String | Hành động |
+| result | String | success hoặc failed |
 | message | String | Nội dung kết quả |
-| at | Date | Thời gian thao tác |
+| at | Date | Thời điểm thực hiện |
 
-## 5.7. Collection notifications
+## 4.7. Collection waitlists
+
+| Trường | Kiểu dữ liệu |
+|---|---|
+| _id | ObjectId |
+| event | ObjectId |
+| user | ObjectId |
+| status | String |
+| notifiedAt | Date |
+
+Trạng thái thiết kế:
+
+waiting, notified, booked, cancelled.
+
+Đây là mô hình dữ liệu dành cho hướng phát triển.
+
+## 4.8. Collection notifications
 
 | Trường | Kiểu dữ liệu |
 |---|---|
@@ -662,1149 +514,651 @@ Giá vé được lưu tại thời điểm đăng ký để không phụ thuộ
 | type | String |
 | read | Boolean |
 
-Collection dự phòng cho chức năng thông báo.
+Đây là mô hình mở rộng cho chức năng thông báo.
 
-## 5.8. Collection waitlists
-
-| Trường | Kiểu dữ liệu |
-|---|---|
-| _id | ObjectId |
-| event | ObjectId |
-| user | ObjectId |
-| status | String |
-| notifiedAt | Date |
-
-Collection dự phòng cho danh sách chờ khi sự kiện hết vé.
-
-## 5.9. Quan hệ dữ liệu
+## 4.9. Sơ đồ quan hệ dữ liệu
 
 ```mermaid
 erDiagram
     USERS ||--o{ TICKETS : owns
     EVENTS ||--o{ TICKETS : contains
     EVENTS ||--o{ TICKET_TYPES : embeds
+    USERS ||--o{ EVENTS : creates
     TICKETS ||--o{ LOGS : records
-    USERS ||--o{ LOGS : verifies
+    USERS ||--o{ LOGS : checks
     EVENTS ||--o{ LOGS : relates
-    USERS ||--o{ NOTIFICATIONS : receives
     USERS ||--o{ WAITLISTS : joins
-    EVENTS ||--o{ WAITLISTS : contains
+    EVENTS ||--o{ WAITLISTS : relates
+    USERS ||--o{ NOTIFICATIONS : receives
 ```
 
-TICKET_TYPES trong sơ đồ là cấu trúc nhúng của events, không phải collection độc lập.
+## 4.10. Công thức thống kê
 
-## 5.10. Validation và chỉ mục
+Số vé còn lại:
 
-- Unique index đối với users.email.
-- Unique index đối với tickets.code.
-- Unique compound index đối với waitlists.event và waitlists.user.
-- Kiểm tra ObjectId trước khi truy vấn.
-- Kiểm tra dữ liệu bắt buộc.
-- Sức chứa phải là số nguyên dương.
-- Giá vé không âm.
-- Số vé đã đăng ký không vượt sức chứa.
-- Tổng sức chứa các hạng vé phải phù hợp với sức chứa sự kiện khi bật quản lý hạng vé.
-- Kiểm tra quyền sở hữu trước khi hủy vé.
+```text
+remaining = capacity - sold
+```
 
-Backend sử dụng cập nhật có điều kiện để hạn chế đăng ký vượt số lượng và xác thực trùng vé.
+Tỷ lệ lấp đầy:
 
-Các thao tác liên quan nhiều collection hiện chưa sử dụng transaction hoàn chỉnh. Đây là điểm cần cải thiện để tăng tính nhất quán khi xảy ra lỗi cơ sở dữ liệu.
+```text
+occupancy = sold / capacity * 100
+```
 
-## 5.11. Dữ liệu sự kiện mẫu
+Doanh thu giả lập:
 
-| STT | Sự kiện |
-|---|---|
-| 01 | BREAK THE RULES |
-| 02 | NO LABEL |
-| 03 | ART IS CHAOS |
-| 04 | REBEL NIGHT |
-| 05 | SOLE CULTURE |
-| 06 | ZERO LIMIT |
-| 07 | DAISY AFTER DARK |
-| 08 | CHROME SESSION |
-| 09 | IVORY GALLERY |
-| 10 | THE DROP |
-| 11 | GOLDEN HOUR |
-| 12 | PRIVATE SOUND |
+```text
+totalRevenue = tổng giá của các vé chưa bị hủy
+```
 
-Các sự kiện được tạo bằng dữ liệu giả lập phục vụ kiểm thử.
+Giá vé được lưu tại thời điểm đăng ký để tránh thay đổi
+doanh thu lịch sử khi Admin cập nhật bảng giá.
 
 ---
 
-# PHẦN 06. THIẾT KẾ REST API CONTRACT
+# PHẦN 05. THIẾT KẾ REST API
 
-## 6.1. Base URL
+## 5.1. Địa chỉ API
 
-Môi trường triển khai:
-
-https://eventpass-x.onrender.com/api
-
-Môi trường Local:
+Local:
 
 http://localhost:3000/api
 
-## 6.2. Quy ước API
+Production:
 
-- Sử dụng HTTP và HTTPS.
-- Dữ liệu trao đổi dưới dạng JSON.
-- Sử dụng ObjectId để xác định tài nguyên.
-- GET dùng để đọc dữ liệu.
-- POST dùng để tạo dữ liệu hoặc thực hiện nghiệp vụ.
-- PUT dùng để cập nhật.
-- DELETE dùng để xóa.
-- API bảo vệ sử dụng Bearer Token JWT.
+https://eventpass-x.onrender.com/api
 
-Header:
+Định dạng trao đổi dữ liệu: JSON.
 
-```http
-Content-Type: application/json
-Authorization: Bearer {{token}}
-```
+## 5.2. Danh sách REST API
 
-Các API công khai như health, register, login và xem sự kiện không bắt buộc gửi token.
+| STT | Method | Endpoint | Chức năng | Quyền |
+|---:|---|---|---|---|
+| 1 | GET | /health | Kiểm tra máy chủ | Public |
+| 2 | POST | /auth/register | Đăng ký | Public |
+| 3 | POST | /auth/login | Đăng nhập | Public |
+| 4 | GET | /events | Danh sách sự kiện | Public |
+| 5 | GET | /events/:id | Chi tiết sự kiện | Public |
+| 6 | GET | /events/:id/ticket-types | Xem hạng vé | Public |
+| 7 | POST | /events | Tạo sự kiện | Admin |
+| 8 | PUT | /events/:id | Cập nhật sự kiện | Admin |
+| 9 | PUT | /events/:id/ticket-types | Cập nhật hạng vé | Admin |
+| 10 | POST | /events/:id/book | Đăng ký vé | Customer |
+| 11 | GET | /tickets | Xem vé cá nhân | Auth |
+| 12 | PUT | /tickets/:id/cancel | Hủy vé | Customer |
+| 13 | POST | /checkin | Check-in | Admin, Staff |
+| 14 | GET | /checkin/history | Lịch sử check-in | Admin |
+| 15 | GET | /stats | Thống kê | Admin |
+| 16 | GET | /guests | Danh sách khách tham dự | Admin |
+| 17 | DELETE | /events/:id | Xóa sự kiện | Admin |
 
-## 6.3. Danh sách 17 API
+## 5.3. Dữ liệu đầu vào và đầu ra
 
-| STT | Method | Endpoint | Quyền |
-|---|---|---|---|
-| 01 | GET | /health | Công khai |
-| 02 | POST | /auth/register | Công khai |
-| 03 | POST | /auth/login | Công khai |
-| 04 | GET | /events | Công khai |
-| 05 | GET | /events/:id | Công khai |
-| 06 | GET | /events/:id/ticket-types | Công khai |
-| 07 | POST | /events | ADMIN |
-| 08 | PUT | /events/:id | ADMIN |
-| 09 | PUT | /events/:id/ticket-types | ADMIN |
-| 10 | POST | /events/:id/book | CUSTOMER |
-| 11 | GET | /tickets | Đã đăng nhập |
-| 12 | PUT | /tickets/:id/cancel | CUSTOMER |
-| 13 | POST | /checkin | ADMIN/STAFF |
-| 14 | GET | /checkin/history | ADMIN |
-| 15 | GET | /stats | ADMIN |
-| 16 | GET | /guests | ADMIN |
-| 17 | DELETE | /events/:id | ADMIN |
+| API | Input chính | Output chính |
+|---|---|---|
+| Health | Không | Trạng thái máy chủ |
+| Register | name, email, password, phone | Thông tin tài khoản |
+| Login | email, password | JWT, role, user |
+| Events | Không | Danh sách sự kiện |
+| Event Detail | id | Chi tiết sự kiện |
+| Ticket Types | id | Danh sách hạng vé |
+| Create Event | name, category, venue, date, capacity, price | Sự kiện mới |
+| Update Event | id, dữ liệu cập nhật | Sự kiện sau cập nhật |
+| Update Ticket Types | id, ticketTypes | Hạng vé đã cập nhật |
+| Book Ticket | id, tier, quantity | Vé điện tử |
+| My Tickets | JWT | Danh sách vé cá nhân |
+| Cancel Ticket | id, JWT | Kết quả hủy vé |
+| Check-in | code, JWT | Kết quả kiểm tra vé |
+| Check-in History | JWT | Danh sách nhật ký |
+| Statistics | JWT | Số liệu thống kê |
+| Guests | JWT | Danh sách khách tham dự |
+| Delete Event | id, JWT | Kết quả xóa |
 
-## 6.4. API 01 - Kiểm tra hệ thống
-
-Method: GET
-
-Endpoint: /api/health
-
-Input: Không yêu cầu.
-
-Response thành công: HTTP 200.
-
-```json
-{
-  "success": true,
-  "project": "EVENTPASS X",
-  "edition": "LUXE REBEL",
-  "database": "Connected",
-  "message": "Hệ thống đang hoạt động"
-}
-```
-
-## 6.5. API 02 - Đăng ký khách hàng
+## 5.4. Ví dụ API đăng ký
 
 Method: POST
 
 Endpoint: /api/auth/register
 
-Request Body mẫu:
-
 ```json
 {
-  "name": "Khach hang demo",
-  "email": "customer@example.com",
-  "phone": "0900000000",
-  "password": "DemoPassword123"
+  "name": "Khach Hang Demo",
+  "email": "customer.demo@example.com",
+  "password": "DemoPassword123",
+  "phone": "0900000000"
 }
 ```
 
-Response: Thông báo thành công và thông tin tài khoản, không trả mật khẩu.
+Dữ liệu trên chỉ là ví dụ kiểm thử.
 
-Lỗi cần kiểm tra:
-
-- 400: Dữ liệu không hợp lệ.
-- 409: Email đã tồn tại.
-
-## 6.6. API 03 - Đăng nhập
+## 5.5. Ví dụ API đăng nhập
 
 Method: POST
 
 Endpoint: /api/auth/login
 
-Request Body:
-
 ```json
 {
-  "email": "{{email}}",
-  "password": "{{password}}"
+  "email": "customer.demo@example.com",
+  "password": "DemoPassword123"
 }
 ```
 
-Response mẫu:
+Phản hồi minh họa:
 
 ```json
 {
   "success": true,
-  "token": "<JWT_TOKEN>",
-  "id": "<USER_ID>",
-  "name": "EVENTPASS X ADMIN",
-  "email": "admin@eventpass.local",
-  "role": "admin"
+  "message": "Đăng nhập thành công.",
+  "token": "JWT_TOKEN",
+  "role": "customer"
 }
 ```
 
-Lỗi cần kiểm tra:
-
-- 400: Thiếu dữ liệu.
-- 401: Thông tin đăng nhập không đúng.
-- 403: Tài khoản không hoạt động.
-
-## 6.7. API 04 - Danh sách sự kiện
-
-Method: GET
-
-Endpoint: /api/events
-
-Input: Không yêu cầu.
-
-Output: Mảng JSON chứa các sự kiện.
-
-Các thông tin chính:
-
-- _id.
-- name.
-- category.
-- venue.
-- date.
-- capacity.
-- sold.
-- remaining.
-- price.
-- status.
-- ticketTypes.
-- canBook.
-
-Tìm kiếm và lọc trên giao diện sử dụng dữ liệu sự kiện nhận từ API.
-
-## 6.8. API 05 - Chi tiết sự kiện
-
-Method: GET
-
-Endpoint: /api/events/:id
-
-Path Parameter:
-
-- id: ObjectId của sự kiện.
-
-Output: Thông tin chi tiết sự kiện.
-
-Lỗi cần kiểm tra:
-
-- 400: ID sai định dạng.
-- 404: Sự kiện không tồn tại.
-
-## 6.9. API 06 - Danh sách hạng vé
-
-Method: GET
-
-Endpoint: /api/events/:id/ticket-types
-
-Output:
-
-- eventId.
-- eventName.
-- seatingEnabled.
-- ticketTypes.
-
-Mỗi hạng vé chứa tên, giá, sức chứa, số lượng đã đăng ký và số lượng còn lại.
-
-## 6.10. API 07 - Thêm sự kiện
+## 5.6. Ví dụ API tạo sự kiện
 
 Method: POST
 
 Endpoint: /api/events
 
-Quyền: ADMIN.
-
-Request Body mẫu:
+Authorization: Bearer ADMIN_TOKEN
 
 ```json
 {
-  "name": "REBEL FEST DEMO",
+  "name": "LUXE REBEL 2027",
   "category": "Âm nhạc",
   "venue": "Nha Trang, Khánh Hòa",
-  "date": "2027-12-30T12:00:00.000Z",
+  "date": "2027-03-20T19:00:00+07:00",
   "capacity": 200,
   "price": 1800000,
   "tier": "STANDARD",
   "status": "open",
-  "description": "Sự kiện kiểm thử",
-  "seatingEnabled": true
+  "seatingEnabled": false,
+  "description": "Sự kiện giả lập phục vụ học tập."
 }
 ```
 
-Output: Sự kiện mới được tạo.
-
-Lỗi cần kiểm tra:
-
-- 400: Dữ liệu không hợp lệ.
-- 401: Chưa xác thực.
-- 403: Không có quyền.
-
-Ngày trong ví dụ cần được thay bằng thời gian tương lai phù hợp khi kiểm thử.
-
-## 6.11. API 08 - Cập nhật sự kiện
-
-Method: PUT
-
-Endpoint: /api/events/:id
-
-Quyền: ADMIN.
-
-Request Body mẫu:
-
-```json
-{
-  "name": "REBEL FEST UPDATED",
-  "description": "Thông tin sự kiện đã cập nhật",
-  "status": "open"
-}
-```
-
-Response: Thông tin sự kiện sau cập nhật.
-
-Không cho phép giảm sức chứa xuống thấp hơn số vé đã đăng ký.
-
-## 6.12. API 09 - Cập nhật hạng vé
-
-Method: PUT
-
-Endpoint: /api/events/:id/ticket-types
-
-Quyền: ADMIN.
-
-Request Body mẫu:
-
-```json
-{
-  "ticketTypes": [
-    {
-      "name": "STANDARD",
-      "price": 1800000,
-      "capacity": 80,
-      "active": true
-    },
-    {
-      "name": "VIP",
-      "price": 3500000,
-      "capacity": 60,
-      "active": true
-    },
-    {
-      "name": "PREMIUM",
-      "price": 6500000,
-      "capacity": 40,
-      "active": true
-    },
-    {
-      "name": "THE ONE",
-      "price": 12500000,
-      "capacity": 20,
-      "active": true
-    }
-  ]
-}
-```
-
-Output: Sự kiện với danh sách hạng vé đã cập nhật.
-
-Ràng buộc:
-
-- Không trùng tên hạng vé.
-- Không đặt giá âm.
-- Sức chứa không nhỏ hơn số vé đã đăng ký.
-- Các hạng vé phải phù hợp với cấu hình hiện có.
-
-## 6.13. API 10 - Đăng ký nhận vé
+## 5.7. Ví dụ API đăng ký vé
 
 Method: POST
 
 Endpoint: /api/events/:id/book
 
-Quyền: CUSTOMER.
-
-Request Body mẫu:
+Authorization: Bearer CUSTOMER_TOKEN
 
 ```json
 {
   "tier": "STANDARD",
-  "quantity": 2
+  "quantity": 1
 }
 ```
 
-Response thành công: HTTP 201.
+Phản hồi minh họa:
 
-Các trường kết quả chính:
+```json
+{
+  "success": true,
+  "message": "Đăng ký thành công",
+  "eventName": "LUXE REBEL 2027",
+  "quantity": 1,
+  "tier": "STANDARD",
+  "unitPrice": 1800000,
+  "total": 1800000,
+  "paymentStatus": "simulated"
+}
+```
 
-- success.
-- message.
-- orderCode.
-- eventName.
-- quantity.
-- tier.
-- zone.
-- unitPrice.
-- total.
-- remaining.
-- paymentStatus.
-- ticket.
-- tickets.
-
-Giá và số lượng còn lại được Backend xác định.
-
-Lỗi cần kiểm tra:
-
-- Chưa đăng nhập.
-- Không có quyền.
-- Sự kiện không tồn tại.
-- Sự kiện đã đóng hoặc đã diễn ra.
-- Hết vé.
-- Số lượng không hợp lệ.
-
-## 6.14. API 11 - Danh sách vé cá nhân
-
-Method: GET
-
-Endpoint: /api/tickets
-
-Authorization: Bearer Token.
-
-Output: Danh sách vé thuộc tài khoản hiện tại.
-
-Thông tin chính:
-
-- Mã vé.
-- Thông tin sự kiện.
-- Hạng vé.
-- Giá vé.
-- Trạng thái.
-- Thời gian đăng ký.
-
-## 6.15. API 12 - Hủy vé
-
-Method: PUT
-
-Endpoint: /api/tickets/:id/cancel
-
-Quyền: CUSTOMER.
-
-Input: ID vé.
-
-Output: Kết quả hủy vé.
-
-Điều kiện:
-
-- Vé thuộc tài khoản hiện tại.
-- Vé có trạng thái valid.
-- Sự kiện chưa diễn ra.
-
-Sau khi hủy, số lượng vé được cập nhật lại.
-
-## 6.16. API 13 - Xác thực vé QR
+## 5.8. Ví dụ API check-in
 
 Method: POST
 
 Endpoint: /api/checkin
 
-Quyền: ADMIN hoặc STAFF.
-
-Request Body:
+Authorization: Bearer STAFF_TOKEN
 
 ```json
 {
-  "code": "{{ticket_code}}"
+  "code": "MA_VE_CAN_KIEM_TRA"
 }
 ```
 
-Response mẫu rút gọn:
+Nếu vé hợp lệ, hệ thống cập nhật trạng thái thành used.
 
-```json
-{
-  "success": true,
-  "message": "Xác thực vé thành công",
-  "eventName": "SOLE CULTURE",
-  "tier": "STANDARD",
-  "status": "used"
-}
-```
+Nếu vé đã sử dụng hoặc đã hủy, hệ thống từ chối.
 
-Vé đã sử dụng hoặc đã hủy không được xác thực lại.
-
-## 6.17. API 14 - Lịch sử check-in
-
-Method: GET
-
-Endpoint: /api/checkin/history
-
-Quyền: ADMIN.
-
-Output: Danh sách lịch sử xác thực, bao gồm:
-
-- Vé.
-- Nhân viên.
-- Sự kiện.
-- Kết quả.
-- Thời gian.
-
-## 6.18. API 15 - Thống kê Dashboard
-
-Method: GET
-
-Endpoint: /api/stats
-
-Quyền: ADMIN.
-
-Output gồm:
-
-- totalEvents.
-- totalTickets.
-- totalCustomers.
-- totalUsed.
-- totalCancelled.
-- totalRevenue.
-- totalCapacity.
-- totalSold.
-- remaining.
-- occupancy.
-- tierStats.
-- eventStats.
-- inventory.
-
-Doanh thu là số liệu mô phỏng, không phải giao dịch tài chính thật.
-
-## 6.19. API 16 - Danh sách khách tham dự
-
-Method: GET
-
-Endpoint: /api/guests
-
-Quyền: ADMIN.
-
-Output: Danh sách vé kết hợp thông tin khách hàng và sự kiện.
-
-## 6.20. API 17 - Xóa sự kiện
-
-Method: DELETE
-
-Endpoint: /api/events/:id
-
-Quyền: ADMIN.
-
-Response thành công:
-
-```json
-{
-  "success": true,
-  "message": "Xóa sự kiện thành công."
-}
-```
-
-Không xóa sự kiện có vé liên kết.
-
-## 6.21. Quy ước mã HTTP
+## 5.9. HTTP Status Code
 
 | Mã | Ý nghĩa |
 |---|---|
-| 200 | Yêu cầu thành công |
-| 201 | Tạo tài nguyên thành công |
+| 200 | Thao tác thành công |
+| 201 | Tạo dữ liệu thành công |
 | 400 | Dữ liệu không hợp lệ |
-| 401 | Chưa xác thực hoặc token không hợp lệ |
+| 401 | Chưa xác thực hoặc xác thực thất bại |
 | 403 | Không có quyền truy cập |
-| 404 | Không tìm thấy tài nguyên |
-| 409 | Xung đột dữ liệu hoặc nghiệp vụ |
+| 404 | Không tìm thấy dữ liệu |
+| 409 | Xung đột dữ liệu |
 | 500 | Lỗi máy chủ |
 
-Mã lỗi cụ thể cần đối chiếu với response thực tế của từng endpoint.
-
-Các JSON trong phần này là ví dụ minh họa contract; dữ liệu động như ID, token, thời gian và thông báo có thể khác khi chạy.
-
-## 6.22. Postman Collection
-
-Bộ kiểm thử gồm 17 REST API.
-
-[EventPassX.postman_collection.json](postman/EventPassX.postman_collection.json)
-
-Hướng dẫn:
-
-1. Mở Postman.
-2. Chọn Import.
-3. Chọn file JSON.
-4. Cấu hình tài khoản demo.
-5. Đăng nhập để lấy token.
-6. Thực hiện từng API.
-7. Kiểm tra response và dữ liệu MongoDB.
-
-Không lưu token hoặc mật khẩu thật trong Collection công khai.
-
 ---
 
-# PHẦN 07. THIẾT KẾ GIAO DIỆN
+# PHẦN 06. THIẾT KẾ KIẾN TRÚC HỆ THỐNG
 
-## 7.1. Phong cách thiết kế
-
-Tên nhận diện: EVENTPASS X - LUXE REBEL.
-
-Giao diện lấy cảm hứng từ thời trang đường phố, nghệ thuật graffiti và phong cách trình bày sự kiện cao cấp.
-
-Đặc điểm:
-
-- Nền tối.
-- Điểm nhấn vàng kim.
-- Tiêu đề lớn.
-- Họa tiết graffiti.
-- Biểu tượng nhận diện riêng.
-- Các thẻ sự kiện rõ ràng.
-- Nút thao tác nổi bật.
-- Giao diện tiếng Việt kết hợp tên thương hiệu tiếng Anh.
-
-## 7.2. Bảng màu định hướng
-
-| Màu | Mã màu |
-|---|---|
-| Đen Obsidian | #0A0A0A |
-| Trắng Daisy | #F5F3EB |
-| Đỏ Rebel | #E32636 |
-| Vàng Daisy | #FFD42A |
-| Bạc Chrome | #C0C0C0 |
-| Vàng Champagne | #BDA477 |
-| Xanh Electric | #2454E6 |
-
-## 7.3. Wireframe Website
-
-```text
-+------------------------------------------------------+
-| EVENTPASS X                  ADMIN          Tài khoản |
-+----------------+-------------------------------------+
-| Dashboard      | TỔNG QUAN HỆ THỐNG                  |
-| Sự kiện        |                                     |
-| Khách tham dự  | [Sự kiện] [Vé] [Khách] [Doanh thu] |
-| Check-in       |                                     |
-| Tài khoản      | THỐNG KÊ HẠNG VÉ                    |
-| Đăng xuất      |                                     |
-|                | DANH SÁCH SỰ KIỆN                   |
-|                | [Tìm kiếm] [Lọc] [+ Thêm]           |
-|                |                                     |
-|                | Tên | Ngày | Vé | Sửa | Xóa         |
-+----------------+-------------------------------------+
-```
-
-## 7.4. Wireframe Mobile - Đăng nhập
-
-```text
-+-----------------------------+
-| EVENTPASS X                 |
-| LUXE REBEL                  |
-|                             |
-| LIVE DIFFERENTLY.           |
-|                             |
-| Đăng nhập                   |
-| [Email                    ] |
-| [Mật khẩu                 ] |
-|                             |
-| [       ĐĂNG NHẬP         ] |
-+-----------------------------+
-```
-
-## 7.5. Wireframe Mobile - Khám phá
-
-```text
-+-----------------------------+
-| EVENTPASS X                 |
-| NO LABEL. NO LIMIT.         |
-|                             |
-| Xin chào, khách hàng        |
-| [Tìm kiếm sự kiện         ] |
-|                             |
-| [Tất cả] [Nhạc] [Thời trang]|
-|                             |
-| Sự kiện nổi bật             |
-| BREAK THE RULES             |
-| [Xem chi tiết]              |
-|                             |
-| Khám phá | Ví | Lịch | Tôi  |
-+-----------------------------+
-```
-
-## 7.6. Wireframe Mobile - Chi tiết
-
-```text
-+-----------------------------+
-| EVENTPASS X                 |
-|                             |
-| SOLE CULTURE                |
-|                             |
-| Chi tiết sự kiện            |
-| Địa điểm                    |
-| Thời gian                   |
-| Số vé còn lại               |
-| Giá vé                      |
-|                             |
-| [    ĐĂNG KÝ NHẬN VÉ      ] |
-| [    QUAY LẠI             ] |
-+-----------------------------+
-```
-
-## 7.7. Wireframe Mobile - Ví điện tử
-
-```text
-+-----------------------------+
-| EVENTPASS X                 |
-| THE COLLECTOR.              |
-|                             |
-| SOLE CULTURE                |
-| STANDARD                    |
-| VÉ HỢP LỆ                   |
-|                             |
-|        [ MÃ QR ]            |
-|                             |
-| Xuất trình QR khi tham dự   |
-| [        HỦY VÉ           ] |
-+-----------------------------+
-```
-
-## 7.8. Wireframe Mobile - X-SCAN
-
-```text
-+-----------------------------+
-| EVENTPASS X                 |
-| X-SCAN                      |
-|                             |
-| Kiểm tra vé QR              |
-|                             |
-| [    CAMERA QUÉT QR       ] |
-|                             |
-| [Nhập mã vé thủ công      ] |
-| [      XÁC THỰC VÉ        ] |
-| [      QUÉT TIẾP THEO     ] |
-+-----------------------------+
-```
-
-## 7.9. Component, Props, State và Hooks
-
-Ứng dụng sử dụng React Native để xây dựng các thành phần giao diện.
-
-Các nhóm thành phần:
-
-- Tiêu đề thương hiệu.
-- Nút thao tác.
-- Thẻ sự kiện.
-- Thẻ vé điện tử.
-- Ô nhập liệu.
-- Thanh điều hướng.
-- Màn hình camera.
-- Hộp thoại xác nhận.
-
-Props được sử dụng để truyền dữ liệu hiển thị và hành động giữa các thành phần.
-
-State được sử dụng để quản lý:
-
-- Tài khoản hiện tại.
-- Token xác thực.
-- Màn hình đang hiển thị.
-- Danh sách sự kiện.
-- Sự kiện được chọn.
-- Danh sách vé.
-- Nội dung tìm kiếm.
-- Danh mục lọc.
-- Trạng thái thao tác.
-
-Hooks hỗ trợ quản lý state và vòng đời của dữ liệu.
-
-Mã nguồn Mobile hiện tập trung chủ yếu trong App.js. Việc tách thêm component, hooks và services thành các module riêng là hướng cải thiện cấu trúc.
-
-## 7.10. Tính năng thiết bị
-
-Ứng dụng sử dụng expo-camera để hỗ trợ:
-
-- Yêu cầu quyền camera.
-- Mở giao diện camera.
-- Nhận dữ liệu mã QR.
-- Gửi mã vé đến Backend.
-- Hiển thị kết quả xác thực.
-
-Ngoài camera, hệ thống hỗ trợ nhập mã vé thủ công để kiểm thử.
-
-Camera đã được mở trên môi trường Expo giả lập. Khả năng quét QR thực tế cần được kiểm thử bổ sung trên thiết bị Android.
-
-## 7.11. Trạng thái giao diện
-
-Các tình huống cần xử lý:
-
-- Đang tải dữ liệu.
-- Không có sự kiện.
-- Không có vé.
-- Không kết nối được máy chủ.
-- Đăng nhập thất bại.
-- Vé không hợp lệ.
-- Thao tác thành công.
-- Thao tác bị hủy.
-
-Các tình huống mất mạng, dữ liệu rỗng và lỗi thiết bị cần được kiểm thử đầy đủ trước nghiệm thu.
-
----
-
-# PHẦN 08. KIẾN TRÚC VÀ TỔ CHỨC MÃ NGUỒN
-
-## 8.1. Kiến trúc tổng thể
+## 6.1. Kiến trúc tổng thể
 
 ```mermaid
-flowchart LR
-    W[Website EJS HTML CSS JS]
-    M[Android React Native Expo]
-    A[REST API HTTPS]
-    R[Express Routes]
-    MW[Middleware JWT Role]
-    C[Controllers]
-    MD[Mongoose Models]
-    DB[(MongoDB Atlas)]
-
-    W --> A
-    M --> A
-    A --> R --> MW --> C --> MD --> DB
+flowchart TD
+    W[Website HTML CSS JS EJS]
+    M[Mobile React Native Expo]
+    P[Postman]
+    W --> API[REST API HTTPS]
+    M --> API
+    P --> API
+    API --> R[Express Routes]
+    R --> A[Authentication Middleware]
+    A --> C[Controllers]
+    C --> MD[Mongoose Models]
+    MD --> DB[(MongoDB Atlas)]
 ```
 
-## 8.2. Mô hình MVC
+## 6.2. Mô hình MVC
 
 ### Model
 
-Chịu trách nhiệm định nghĩa schema, kiểu dữ liệu, quan hệ và thao tác với MongoDB.
+Thư mục backend/models.
 
-File chính:
+Chịu trách nhiệm:
 
-backend/models/index.js
+- Khai báo schema.
+- Kiểm tra cấu trúc dữ liệu.
+- Thiết lập quan hệ.
+- Tương tác MongoDB.
 
 ### View
 
-Chịu trách nhiệm hiển thị giao diện Website.
+Thư mục backend/views và backend/public.
 
-Thư mục:
+Chịu trách nhiệm:
 
-backend/views/
-
-backend/public/
+- Hiển thị giao diện.
+- Tiếp nhận thao tác.
+- Hiển thị dữ liệu từ API.
+- Thông báo kết quả.
 
 ### Controller
 
-Chịu trách nhiệm tiếp nhận yêu cầu, xử lý nghiệp vụ và trả response.
+Thư mục backend/controllers.
 
-File chính:
+Chịu trách nhiệm:
 
-backend/controllers/api.js
+- Xử lý nghiệp vụ.
+- Kiểm tra dữ liệu.
+- Thực hiện thao tác CRUD.
+- Kiểm tra sức chứa.
+- Xử lý đăng ký và hủy vé.
+- Kiểm tra mã vé.
+- Tổng hợp thống kê.
 
-### Route
+### Routes
 
-Định nghĩa endpoint, phương thức HTTP và liên kết controller.
+Thư mục backend/routes.
 
-File chính:
+Chịu trách nhiệm:
 
-backend/routes/api.js
+- Khai báo endpoint.
+- Phân loại HTTP Method.
+- Kết nối Middleware và Controller.
 
 ### Middleware
 
-Kiểm tra token và quyền truy cập trước khi thực hiện nghiệp vụ.
+Thư mục backend/middleware.
 
-File chính:
+Chịu trách nhiệm:
 
-backend/middleware/auth.js
+- Xác thực JWT.
+- Kiểm tra vai trò.
+- Ngăn truy cập trái quyền.
 
-## 8.3. Cấu trúc Repository
-
-```text
-FinalExam/
-├── backend/
-│   ├── controllers/
-│   │   └── api.js
-│   ├── middleware/
-│   │   └── auth.js
-│   ├── models/
-│   │   └── index.js
-│   ├── routes/
-│   │   └── api.js
-│   ├── views/
-│   │   └── index.ejs
-│   ├── public/
-│   │   ├── images/
-│   │   ├── app.js
-│   │   ├── style.css
-│   │   ├── customer.html
-│   │   ├── customer.js
-│   │   ├── customer.css
-│   │   ├── register.html
-│   │   ├── register.js
-│   │   └── register.css
-│   ├── .env.example
-│   ├── package.json
-│   ├── package-lock.json
-│   ├── seed.js
-│   ├── updateEvents.js
-│   ├── updatePrices.js
-│   ├── upgrade-tickets.js
-│   └── server.js
-├── mobile/
-│   ├── App.js
-│   ├── app.json
-│   ├── config.js
-│   ├── eas.json
-│   ├── package.json
-│   └── package-lock.json
-├── postman/
-│   └── EventPassX.postman_collection.json
-├── screenshots/
-├── .gitignore
-├── README.md
-└── DOC.md
-```
-
-APK được lưu riêng trên Google Drive.
-
-## 8.4. Luồng xử lý một request
-
-Ví dụ khách hàng đăng ký nhận vé:
+## 6.3. Luồng xử lý đăng nhập
 
 ```mermaid
 sequenceDiagram
-    participant UI as Mobile
-    participant R as Route
-    participant M as Middleware
-    participant C as Controller
-    participant DB as MongoDB
-
-    UI->>R: POST /events/:id/book
-    R->>M: Kiểm tra JWT và role
-    M->>C: Cho phép xử lý
-    C->>DB: Kiểm tra sự kiện và sức chứa
-    C->>DB: Cập nhật số lượng và tạo vé
-    DB-->>C: Kết quả
-    C-->>UI: JSON 201
-    UI->>UI: Cập nhật giao diện ví vé
+    participant U as Người dùng
+    participant A as REST API
+    participant D as MongoDB
+    U->>A: POST auth/login
+    A->>D: Tìm tài khoản theo email
+    D-->>A: Thông tin tài khoản
+    A->>A: Kiểm tra mật khẩu bcrypt
+    A->>A: Tạo JWT
+    A-->>U: Token và vai trò
 ```
 
-## 8.5. Công nghệ sử dụng
+## 6.4. Luồng xử lý đăng ký vé
 
-| Công nghệ | Vai trò |
-|---|---|
-| NodeJS | Môi trường chạy Backend |
-| ExpressJS | Web Server và REST API |
-| MongoDB Atlas | Cơ sở dữ liệu Cloud |
-| Mongoose | Schema và truy vấn |
-| EJS | Template Engine |
-| HTML/CSS/JS | Giao diện Website |
-| React Native | Giao diện Mobile |
-| Expo | Môi trường phát triển Mobile |
-| Expo Camera | Quét QR |
-| React Native QRCode SVG | Hiển thị QR |
-| JWT | Xác thực |
-| bcryptjs | Băm mật khẩu |
-| dotenv | Biến môi trường |
-| Postman | Kiểm thử API |
-| Render | Hosting HTTPS |
-| EAS Build | Build APK |
-| GitHub | Quản lý mã nguồn |
+```mermaid
+sequenceDiagram
+    participant M as Mobile
+    participant A as REST API
+    participant D as MongoDB
+    M->>A: POST events/id/book
+    A->>A: Xác thực Customer
+    A->>D: Kiểm tra và cập nhật sức chứa
+    D-->>A: Kết quả cập nhật
+    A->>D: Tạo vé điện tử
+    D-->>A: Thông tin vé
+    A-->>M: Đăng ký thành công
+    M->>A: GET tickets
+    A-->>M: Danh sách vé mới
+```
 
-## 8.6. Bảo mật hệ thống
+Hệ thống sử dụng cập nhật có điều kiện để kiểm soát
+sức chứa và giảm nguy cơ đăng ký vượt số vé.
 
-- Băm mật khẩu bằng bcryptjs.
-- Sử dụng JWT có thời hạn.
-- Kiểm tra chữ ký token.
-- Kiểm tra vai trò tại Backend.
-- Kiểm tra quyền sở hữu vé.
+Quy trình tạo vé và cập nhật sức chứa chưa sử dụng
+MongoDB transaction xuyên suốt. Cần kiểm thử thêm
+các tình huống lỗi và truy cập đồng thời.
+
+## 6.5. Luồng xử lý check-in
+
+```mermaid
+sequenceDiagram
+    participant S as Admin hoặc Staff
+    participant A as REST API
+    participant D as MongoDB
+    S->>A: POST checkin với mã vé
+    A->>A: Kiểm tra quyền
+    A->>D: Tìm vé theo mã
+    D-->>A: Trạng thái vé
+    alt Vé hợp lệ
+        A->>D: Cập nhật trạng thái used
+        A->>D: Ghi nhật ký
+        A-->>S: Check-in thành công
+    else Vé không hợp lệ
+        A-->>S: Từ chối check-in
+    end
+```
+
+## 6.6. Đồng bộ dữ liệu
+
+Website và Mobile không sử dụng hai cơ sở dữ liệu riêng.
+
+Khi Admin tạo sự kiện, thông tin được lưu vào MongoDB.
+
+Khi Mobile gọi GET /events, ứng dụng nhận danh sách
+sự kiện mới nhất từ Backend.
+
+Khi khách hàng đăng ký vé, Backend tạo dữ liệu tickets.
+
+Khi Website gọi GET /guests, quản trị viên nhận được
+thông tin vé vừa được đăng ký.
+
+Đây là cơ chế đồng bộ thông qua REST API và thao tác
+tải lại dữ liệu, không phải đồng bộ WebSocket thời gian thực.
+
+---
+
+# PHẦN 07. THIẾT KẾ BẢO MẬT VÀ KIỂM THỬ
+
+## 7.1. Xác thực
+
+Hệ thống sử dụng JSON Web Token.
+
+Sau khi đăng nhập thành công, Backend trả về Token.
+
+Các API yêu cầu xác thực sử dụng Header:
+
+```text
+Authorization: Bearer JWT_TOKEN
+```
+
+Middleware kiểm tra Token trước khi thực hiện nghiệp vụ.
+
+## 7.2. Phân quyền
+
+- Admin được phép truy cập chức năng quản trị.
+- Staff được phép kiểm tra vé.
+- Customer được phép đăng ký và quản lý vé cá nhân.
+- Người chưa đăng nhập không được truy cập API bảo vệ.
+
+## 7.3. Bảo vệ dữ liệu
+
+- Mật khẩu được băm bằng bcryptjs.
+- Thông tin kết nối được lưu trong biến môi trường.
+- Không đưa file .env lên GitHub.
+- Không công khai JWT Secret.
+- Không công khai mật khẩu MongoDB.
+- Sử dụng HTTPS khi triển khai trực tuyến.
 - Kiểm tra dữ liệu đầu vào.
-- Sử dụng HTTPS trên môi trường triển khai.
-- Tách thông tin kết nối database khỏi mã nguồn.
-- Không đưa file .env thật lên GitHub.
-- Không đưa JWT Token thật vào tài liệu công khai.
+- Kiểm tra quyền sở hữu khi hủy vé.
+- Kiểm tra trạng thái vé khi check-in.
 
-Cần kiểm tra bổ sung phương thức lưu token trên Mobile, xử lý token hết hạn và thay các thông tin bí mật từng xuất hiện trong quá trình kiểm thử.
+## 7.4. Kế hoạch kiểm thử REST API
 
-## 8.7. Cấu hình môi trường
-
-File .env.example:
-
-```env
-PORT=3000
-MONGO_URI=YOUR_MONGODB_CONNECTION_STRING
-JWT_SECRET=YOUR_SECRET_KEY
-ADMIN_PASSWORD=YOUR_ADMIN_PASSWORD
-```
-
-File .env thật chỉ sử dụng trong môi trường chạy ứng dụng.
-
-## 8.8. Cấu hình Mobile
-
-File mobile/config.js:
-
-```javascript
-export const API = 'https://eventpass-x.onrender.com/api';
-```
-
-Ứng dụng Mobile kết nối Backend thông qua REST API, không kết nối trực tiếp MongoDB.
-
----
-
-# PHẦN 09. KẾ HOẠCH THỰC HIỆN VÀ KIỂM THỬ
-
-## 9.1. Kế hoạch theo giai đoạn
-
-| Giai đoạn | Nội dung | Kết quả |
+| Mã | Nội dung | Kết quả mong đợi |
 |---|---|---|
-| 1 | Phân tích bài toán và vai trò | Xác định nghiệp vụ |
-| 2 | Thiết kế MongoDB | Xây dựng schema |
-| 3 | Xây dựng Backend MVC | Express và Controllers |
-| 4 | Xây dựng REST API | 17 endpoint |
-| 5 | Kiểm thử Postman | Bộ Collection |
-| 6 | Xây dựng Website | Giao diện quản trị |
-| 7 | Xây dựng Mobile | React Native |
-| 8 | Tích hợp hệ thống | Dùng chung REST API |
-| 9 | Chuyển dữ liệu Atlas | Database Cloud |
-| 10 | Triển khai Render | Website HTTPS |
-| 11 | Build Android | File APK |
-| 12 | Hoàn thiện tài liệu | README và DOC |
-| 13 | Nghiệm thu | Kiểm thử và video |
+| TC01 | Kiểm tra Health | Máy chủ hoạt động |
+| TC02 | Đăng ký | Tạo tài khoản |
+| TC03 | Đăng nhập | Nhận JWT |
+| TC04 | Xem sự kiện | Nhận danh sách |
+| TC05 | Xem chi tiết | Nhận dữ liệu sự kiện |
+| TC06 | Xem hạng vé | Nhận danh sách hạng |
+| TC07 | Tạo sự kiện | Tạo thành công |
+| TC08 | Sửa sự kiện | Cập nhật thành công |
+| TC09 | Sửa hạng vé | Cập nhật giá và sức chứa |
+| TC10 | Đăng ký vé | Tạo vé điện tử |
+| TC11 | Xem vé cá nhân | Nhận danh sách vé |
+| TC12 | Hủy vé | Trạng thái cancelled |
+| TC13 | Check-in | Trạng thái used |
+| TC14 | Lịch sử check-in | Nhận nhật ký |
+| TC15 | Thống kê | Nhận số liệu |
+| TC16 | Khách tham dự | Nhận danh sách |
+| TC17 | Xóa sự kiện | Xóa sự kiện không có vé liên kết |
 
-## 9.2. Các điều chỉnh trong quá trình thực hiện
+Đã thực hiện kiểm thử 17 API bằng Postman
+trong quá trình phát triển.
 
-- Hoàn thiện nhận diện EVENTPASS X - LUXE REBEL.
-- Bổ sung giao diện graffiti.
-- Bổ sung nhiều hạng vé.
-- Bổ sung thông tin chi tiết sự kiện.
-- Bổ sung ví vé điện tử.
-- Bổ sung mã QR.
-- Bổ sung chức năng hủy vé.
-- Bổ sung giao diện X-SCAN.
-- Chuyển MongoDB Local sang MongoDB Atlas.
-- Chuyển API Mobile sang URL Render.
-- Build APK bằng Expo EAS.
-- Tạo Postman Collection phục vụ bàn giao.
+Collection được lưu tại:
 
-## 9.3. Kịch bản kiểm thử
+[EventPassX.postman_collection.json](postman/EventPassX.postman_collection.json)
 
-Quy ước:
+## 7.5. Kiểm thử xác thực
 
-- PASS: Có kết quả thực hiện thành công.
-- PARTIAL: Đã thực hiện một phần.
-- PENDING: Chưa có đủ minh chứng.
-- FAIL: Đã kiểm thử nhưng không đạt.
+Mã kiểm thử: TC18.
 
-| Mã | Tình huống | Kết quả mong đợi | Trạng thái |
-|---|---|---|---|
-| T01 | Kiểm tra API Health | HTTP 200 | PASS |
-| T02 | Đăng ký tài khoản | Tạo tài khoản | PASS |
-| T03 | Đăng nhập khách hàng | Đúng vai trò | PASS |
-| T04 | Đăng nhập Admin | Đúng vai trò | PASS |
-| T05 | Xem danh sách sự kiện | Hiển thị dữ liệu | PASS |
-| T06 | Xem chi tiết sự kiện | Hiển thị thông tin | PASS |
-| T07 | Thêm sự kiện | Tạo bản ghi mới | PASS |
-| T08 | Sửa sự kiện | Dữ liệu thay đổi | PARTIAL |
-| T09 | Cập nhật hạng vé | Cập nhật giá và sức chứa | PASS qua API |
-| T10 | Đăng ký nhận vé | Tạo vé điện tử | PASS |
-| T11 | Xem ví vé | Hiển thị vé cá nhân | PASS |
-| T12 | Hủy vé | Trạng thái cancelled | PASS qua API |
-| T13 | Hiển thị QR | Hiển thị mã vé | PASS |
-| T14 | Xác thực vé qua API | Trạng thái used | PASS |
-| T15 | Xem lịch sử check-in | Hiển thị nhật ký | PASS |
-| T16 | Xem Dashboard | Hiển thị thống kê | PASS |
-| T17 | Xóa sự kiện thử | Xóa thành công | PASS |
-| T18 | Đăng nhập sai mật khẩu | Từ chối đăng nhập | PENDING |
-| T19 | Thiếu JWT | Từ chối truy cập | PENDING |
-| T20 | Sai quyền truy cập | Từ chối thao tác | PENDING |
-| T21 | Đăng ký vượt sức chứa | Không tạo vé vượt giới hạn | PENDING |
-| T22 | Quét lại vé đã dùng | Từ chối xác thực | PENDING |
-| T23 | Xóa sự kiện có vé | Từ chối xóa | PENDING |
-| T24 | Mất kết nối Internet | Hiển thị lỗi phù hợp | PENDING |
-| T25 | Mở camera | Camera được kích hoạt | PASS trên giả lập |
-| T26 | Quét QR bằng camera thật | Xác thực thành công | PENDING |
-| T27 | Kết nối MongoDB Atlas | Connected | PASS |
-| T28 | Website Render | Truy cập HTTPS | PASS |
-| T29 | Build APK | Build Succeeded | PASS |
-| T30 | Cài APK trên Android | Ứng dụng chạy | PENDING |
-| T31 | Import Postman Collection | Hiển thị đủ 17 API | PASS |
-| T32 | Web sang Mobile | Mobile thấy sự kiện mới | PENDING |
-| T33 | Mobile sang Web | Web thấy vé mới | PARTIAL |
-| T34 | CRUD Mobile đầy đủ | Tạo, đọc, sửa, xóa nghiệp vụ | PARTIAL |
+Method: GET.
 
-Ứng dụng hiện hỗ trợ đăng ký, đọc và hủy vé. Chức năng chỉnh sửa vé độc lập và xóa vật lý chưa được triển khai.
+Endpoint:
 
-## 9.4. Kiểm thử liên nền tảng
+https://eventpass-x.onrender.com/api/stats
 
-### Kịch bản 1 - Đăng nhập chung
+Điều kiện: Không cung cấp JWT Token.
 
-- Sử dụng cùng tài khoản trên Website và Mobile.
-- Kiểm tra thông tin và vai trò.
+Kết quả thực tế:
 
-### Kịch bản 2 - Website sang Mobile
+```json
+{
+  "error": "Bạn cần đăng nhập"
+}
+```
 
-- Admin tạo một sự kiện có ngày trong tương lai.
-- Mobile tải lại danh sách.
-- Kiểm tra sự kiện vừa tạo.
+HTTP Status: 401 Unauthorized.
 
-### Kịch bản 3 - Mobile sang Website
+Đánh giá: Đạt.
 
-- Khách hàng đăng ký nhận vé trên Mobile.
-- Mở Website quản trị.
-- Tải lại Dashboard và danh sách khách.
-- Đối chiếu dữ liệu mới.
+![Kiểm thử 401](screenshots/36-api-unauthorized.png)
 
-### Kịch bản 4 - Xác thực QR
+## 7.6. Kiểm thử phân quyền
 
-- Khách hàng mở ví vé.
-- Hiển thị mã QR.
-- Admin hoặc Staff mở X-SCAN.
-- Quét QR hoặc nhập mã vé.
-- Kiểm tra trạng thái used.
-- Thử xác thực lại để kiểm tra chống trùng.
+Mã kiểm thử: TC19.
 
-### Kịch bản 5 - Phân quyền
+Method: GET.
 
-- Đăng nhập bằng CUSTOMER.
-- Gọi API thêm sự kiện.
-- Kiểm tra Backend từ chối yêu cầu.
+Endpoint:
 
-### Kịch bản 6 - Kiểm thử lỗi
+https://eventpass-x.onrender.com/api/stats
 
-- Thử sai mật khẩu.
-- Thử ID không hợp lệ.
-- Thử hủy vé đã sử dụng.
-- Thử đăng ký sự kiện hết vé.
-- Thử mất kết nối mạng.
+Điều kiện: Sử dụng JWT của tài khoản Customer.
 
-Các kịch bản chưa có minh chứng đầy đủ cần được thực hiện khi nghiệm thu trực tiếp.
+Kết quả thực tế:
+
+```json
+{
+  "error": "Bạn không có quyền truy cập"
+}
+```
+
+HTTP Status: 403 Forbidden.
+
+Đánh giá: Đạt.
+
+![Kiểm thử 403](screenshots/37-api-forbidden.png)
+
+## 7.7. Kiểm thử nghiệp vụ bổ sung
+
+| Nội dung | Kết quả mong đợi |
+|---|---|
+| Đăng nhập sai mật khẩu | Từ chối đăng nhập |
+| Đăng ký vượt sức chứa | Không tạo vé |
+| Đăng ký sự kiện đã đóng | Từ chối |
+| Hủy vé của người khác | Từ chối |
+| Sử dụng lại vé đã check-in | Từ chối |
+| Check-in vé đã hủy | Từ chối |
+| Xóa sự kiện đã có vé | Từ chối |
+
+Các trường hợp trên là tiêu chí kiểm thử bổ sung.
+Không khẳng định đã kiểm thử thành công toàn bộ
+nếu chưa có kết quả thực tế tương ứng.
+
+## 7.8. Kiểm thử Website sang Mobile
+
+Mã kiểm thử: TC20.
+
+Ngày thực hiện: 25/12/2026.
+
+### Dữ liệu kiểm thử
+
+| Trường | Giá trị |
+|---|---|
+| Tên sự kiện | LUXE REBEL 2027 |
+| Danh mục | Âm nhạc |
+| Địa điểm | Nha Trang, Khánh Hòa |
+| Ngày tổ chức | 20/03/2027 |
+| Sức chứa | 200 |
+| Giá vé | 1.800.000 VNĐ |
+| Hạng vé | STANDARD |
+
+### Các bước thực hiện
+
+1. Đăng nhập Website bằng tài khoản Admin.
+2. Mở chức năng tạo sự kiện.
+3. Nhập thông tin LUXE REBEL 2027.
+4. Lưu sự kiện.
+5. Mở ứng dụng Mobile.
+6. Tải lại danh sách sự kiện.
+7. Kiểm tra sự kiện vừa tạo.
+
+### Kết quả thực tế
+
+- Sự kiện LUXE REBEL 2027 xuất hiện trên Mobile.
+- Địa điểm hiển thị đúng.
+- Giá vé hiển thị 1.800.000 VNĐ.
+- Số vé còn lại hiển thị 200.
+
+Đánh giá: Đạt.
+
+![Website sang Mobile](screenshots/38-sync-web-to-mobile.png)
+
+## 7.9. Kiểm thử Mobile sang Website
+
+Mã kiểm thử: TC21.
+
+Ngày thực hiện: 25/12/2026.
+
+Môi trường: Expo Snack Android.
+
+### Các bước thực hiện
+
+1. Đăng nhập bằng tài khoản Customer.
+2. Chọn sự kiện LUXE REBEL 2027.
+3. Nhấn đăng ký nhận vé.
+4. Xác nhận đăng ký.
+5. Kiểm tra ví điện tử.
+6. Mở Website quản trị.
+7. Tải lại dữ liệu.
+8. Mở danh sách khách tham dự.
+
+### Kết quả thực tế
+
+- Mobile thông báo đăng ký thành công.
+- Vé được lưu vào ví điện tử.
+- Tên sự kiện: LUXE REBEL 2027.
+- Hạng vé: STANDARD.
+- Trạng thái Mobile: Vé hợp lệ.
+- Website xuất hiện bản ghi vé mới.
+- Trạng thái Website: Còn hiệu lực.
+
+Đánh giá: Đạt.
+
+![Mobile sang Website](screenshots/39-sync-mobile-to-web.png)
+
+## 7.10. Hạn chế phát hiện trong quá trình kiểm thử
+
+Khi chạy Mobile trên Expo Web, thao tác nhấn nút
+đăng ký nhận vé không phát sinh request book.
+
+Các API login, events và tickets vẫn trả về 200 OK.
+
+Nguyên nhân có thể liên quan đến hộp thoại xác nhận
+React Native trên môi trường Web.
+
+Sau khi chuyển sang Expo Snack Android,
+thao tác đăng ký vé được thực hiện thành công.
+
+Do đó, Expo Web được sử dụng để xem giao diện,
+còn luồng nghiệp vụ Android được kiểm thử bằng
+môi trường Expo Snack Android.
+
+## 7.11. Tổng hợp kết quả
+
+| Hạng mục | Kết quả |
+|---|---|
+| REST API | Đã kiểm thử |
+| Xác thực 401 | Đạt |
+| Phân quyền 403 | Đạt |
+| Đồng bộ Website sang Mobile | Đạt |
+| Đồng bộ Mobile sang Website | Đạt |
+| Kết nối MongoDB Atlas | Đạt |
+| Triển khai Render | Đạt |
+| Tạo APK | Đạt |
+| Camera trên môi trường mô phỏng | Đã mở giao diện |
+| Quét QR bằng thiết bị thật | Chưa xác nhận |
+| Cài APK trên Android thật | Chưa xác nhận |
 
 ---
 
-# PHẦN 10. TRIỂN KHAI VÀ HƯỚNG DẪN SỬ DỤNG
+# PHẦN 08. TRIỂN KHAI VÀ ĐÓNG GÓI ỨNG DỤNG
 
-## 10.1. Triển khai MongoDB Atlas
+## 8.1. MongoDB Atlas
 
-Database: EventPassX.
+Cơ sở dữ liệu: EventPassX.
 
-Dữ liệu được chuyển từ MongoDB Local sang MongoDB Atlas bằng MongoDB Database Tools.
+Sử dụng MongoDB Atlas để lưu trữ dữ liệu trực tuyến.
 
-Quá trình:
+Dữ liệu từ MongoDB Local được chuyển lên Atlas
+bằng công cụ mongodump và mongorestore.
 
-1. Sao lưu database Local bằng mongodump.
-2. Tạo database trên Atlas.
-3. Khôi phục dữ liệu bằng mongorestore.
-4. Cấu hình MONGO_URI.
-5. Khởi động Backend.
-6. Kiểm tra API Health.
+Backend được cấu hình kết nối thông qua MONGO_URI.
 
-## 10.2. Triển khai Render
+![MongoDB Local](screenshots/18-mongodb-local.png)
 
-| Thông tin | Cấu hình |
+![MongoDB Atlas](screenshots/19-mongodb-atlas.png)
+
+![Atlas Health](screenshots/20-api-atlas-health.png)
+
+## 8.2. Triển khai Backend trên Render
+
+| Cấu hình | Giá trị |
 |---|---|
 | Service | eventpass-x |
 | Runtime | Node |
@@ -1812,495 +1166,459 @@ Quá trình:
 | Root Directory | backend |
 | Build Command | npm ci |
 | Start Command | npm start |
-| Hosting | Render Free |
+| Hosting | Render |
+| Database | MongoDB Atlas |
+
+Biến môi trường:
+
+- MONGO_URI.
+- JWT_SECRET.
+- ADMIN_PASSWORD.
+
+Không công khai giá trị thật trong tài liệu.
 
 Website:
 
 https://eventpass-x.onrender.com
 
-API Health:
-
-https://eventpass-x.onrender.com/api/health
-
-REST API:
+API:
 
 https://eventpass-x.onrender.com/api
 
-Render Free có thể cần thời gian khởi động lại sau khi không sử dụng.
+Health:
 
-## 10.3. Chạy Backend Local
-
-```bash
-git clone https://github.com/dianh2456/FinalExam.git
-cd FinalExam/backend
-npm install
-```
-
-Tạo file .env dựa trên .env.example.
-
-Nếu sử dụng database thử nghiệm mới, có thể khởi tạo dữ liệu mẫu bằng:
-
-```bash
-node seed.js
-```
-
-Không chạy seed tùy tiện trên database đang sử dụng để nghiệm thu.
-
-Khởi động:
-
-```bash
-npm start
-```
-
-Website Local:
-
-http://localhost:3000
-
-## 10.4. Chạy Mobile bằng Expo
-
-```bash
-cd FinalExam/mobile
-npm install
-npx expo start
-```
-
-Hoặc:
-
-```bash
-npx expo start --tunnel
-```
-
-Có thể sử dụng Expo Go khi SDK tương thích.
-
-## 10.5. Build Android APK
-
-Cấu hình eas.json:
-
-```json
-{
-  "build": {
-    "preview": {
-      "distribution": "internal",
-      "android": {
-        "buildType": "apk"
-      }
-    }
-  }
-}
-```
-
-Lệnh Build:
-
-```bash
-eas build --platform android --profile preview
-```
-
-Kết quả: Build Succeeded.
-
-## 10.6. Liên kết Expo
-
-[Expo Project EVENTPASS X](https://expo.dev/accounts/duyanhdepzai/projects/eventpass-x)
-
-[EAS Android Build](https://expo.dev/accounts/duyanhdepzai/projects/eventpass-x/builds/9f65909b-0267-49c2-9d00-9a35015903ae)
-
-## 10.7. Tải APK
-
-[Tải EventPassX.apk](https://drive.google.com/file/d/1slFQF_zuxJ6Mto5JjaGV0HEMz1BpUfIl/view)
-
-Hướng dẫn cài đặt:
-
-1. Mở liên kết trên Android.
-2. Tải file APK.
-3. Mở file đã tải.
-4. Cho phép cài đặt nếu được yêu cầu.
-5. Cài đặt ứng dụng.
-6. Mở ứng dụng và đăng nhập.
-
-APK chỉ hỗ trợ Android, không cài trực tiếp trên iPhone.
-
-## 10.8. Tài khoản trình diễn
-
-| Vai trò | Email | Mật khẩu |
-|---|---|---|
-| ADMIN | admin@eventpass.local | Cung cấp khi bảo vệ |
-| STAFF | staff@eventpass.local | Cung cấp khi bảo vệ |
-| CUSTOMER | Tài khoản demo được đăng ký | Cung cấp khi bảo vệ |
-
-Không công khai mật khẩu đang sử dụng hoặc thông tin bí mật của hệ thống.
-
----
-
-# PHẦN 11. HÌNH ẢNH MINH CHỨNG
-
-## 11.1. Kiểm thử REST API
-
-### Ảnh 01 - Kiểm tra hệ thống
-
-![API Health](screenshots/01-api-health.png)
-
-### Ảnh 02 - Đăng ký tài khoản
-
-![Register](screenshots/02-api-register.png)
-
-### Ảnh 03 - Đăng nhập
-
-![Login](screenshots/03-api-login.png)
-
-### Ảnh 04 - Danh sách sự kiện
-
-![Events](screenshots/04-api-events.png)
-
-### Ảnh 05 - Chi tiết sự kiện
-
-![Event Detail](screenshots/05-api-event-detail.png)
-
-### Ảnh 06 - Danh sách hạng vé
-
-![Ticket Types](screenshots/06-api-ticket-types.png)
-
-### Ảnh 07 - Thêm sự kiện
-
-![Create Event](screenshots/07-api-create-event.png)
-
-### Ảnh 08 - Cập nhật sự kiện
-
-![Update Event](screenshots/08-api-update-event.png)
-
-### Ảnh 09 - Cập nhật hạng vé
-
-![Update Ticket Types](screenshots/09-api-update-ticket-types.png)
-
-### Ảnh 10 - Đăng ký nhận vé
-
-![Book Ticket](screenshots/10-api-book-ticket.png)
-
-### Ảnh 11 - Danh sách vé
-
-![My Tickets](screenshots/11-api-my-tickets.png)
-
-### Ảnh 12 - Hủy vé
-
-![Cancel Ticket](screenshots/12-api-cancel-ticket.png)
-
-### Ảnh 13 - Xác thực vé
-
-![Check-in](screenshots/13-api-checkin.png)
-
-### Ảnh 14 - Lịch sử check-in
-
-![Check-in History](screenshots/14-api-checkin-history.png)
-
-### Ảnh 15 - Thống kê Dashboard
-
-![Statistics](screenshots/15-api-stats.png)
-
-### Ảnh 16 - Danh sách khách tham dự
-
-![Guests](screenshots/16-api-guests.png)
-
-### Ảnh 17 - Xóa sự kiện
-
-![Delete Event](screenshots/17-api-delete-event.png)
-
-## 11.2. Cơ sở dữ liệu và triển khai
-
-### Ảnh 18 - MongoDB Local
-
-![MongoDB Local](screenshots/18-mongodb-local.png)
-
-### Ảnh 19 - MongoDB Atlas
-
-![MongoDB Atlas](screenshots/19-mongodb-atlas.png)
-
-### Ảnh 20 - Kết nối Atlas
-
-![Atlas Health](screenshots/20-api-atlas-health.png)
-
-### Ảnh 21 - Triển khai Render
+https://eventpass-x.onrender.com/api/health
 
 ![Render Deploy](screenshots/21-render-deploy-success.png)
 
-### Ảnh 22 - API Render
-
 ![Render Health](screenshots/22-api-render-health.png)
-
-### Ảnh 23 - Website Dashboard
 
 ![Website Dashboard](screenshots/23-website-render-dashboard.png)
 
-### Ảnh 24 - Build APK
+## 8.3. Cấu hình Mobile
+
+File mobile/config.js:
+
+```javascript
+export const API =
+  'https://eventpass-x.onrender.com/api';
+```
+
+Ứng dụng sử dụng Backend trực tuyến thay vì
+địa chỉ localhost của máy tính.
+
+## 8.4. Build Android
+
+Công cụ: Expo EAS Build.
+
+Tên ứng dụng: EVENTPASS X.
+
+Android Package:
+
+```text
+vn.eventpassx.luxerebel
+```
+
+Build Profile: preview.
+
+Định dạng: APK.
+
+Lệnh build:
+
+```bash
+npx eas-cli build --platform android --profile preview
+```
+
+Kết quả: Build thành công.
+
+[Liên kết EAS Build](https://expo.dev/accounts/duyanhdepzai/projects/eventpass-x/builds/9f65909b-0267-49c2-9d00-9a35015903ae)
 
 ![EAS Build](screenshots/24-eas-build-success.png)
 
-## 11.3. Ứng dụng Mobile
+## 8.5. Liên kết tải APK
 
-### Ảnh 25 - Đăng nhập Mobile
+[Tải EventPassX.apk](https://drive.google.com/file/d/1slFQF_zuxJ6Mto5JjaGV0HEMz1BpUfIl/view)
 
-![Mobile Login](screenshots/25-mobile-login.png)
+APK được lưu trên Google Drive để thuận tiện tải xuống.
 
-### Ảnh 26 - Trang chủ Mobile
+Việc build thành công không thay thế cho kiểm thử
+cài đặt trên thiết bị Android thật.
 
-![Mobile Home](screenshots/26-mobile-home.png)
+## 8.6. Quản lý mã nguồn GitHub
 
-### Ảnh 27 - Chi tiết sự kiện
+Repository:
 
-![Mobile Event Detail](screenshots/27-mobile-event-detail.png)
+https://github.com/dianh2456/FinalExam
 
-### Ảnh 28 - Xác nhận đăng ký vé
+Cấu trúc nộp bài:
 
-![Mobile Booking](screenshots/28-mobile-book-ticket.png)
+```text
+FinalExam/
+├── backend/
+├── mobile/
+├── postman/
+├── screenshots/
+├── .gitignore
+├── README.md
+└── DOC.md
+```
 
-### Ảnh 29 - Đăng ký thành công
-
-![Booking Success](screenshots/29-mobile-booking-success.png)
-
-### Ảnh 30 - Danh sách vé
-
-![Mobile Tickets](screenshots/30-mobile-my-tickets.png)
-
-### Ảnh 31 - Vé điện tử QR
-
-![QR Ticket](screenshots/31-mobile-ticket-qr.png)
-
-### Ảnh 32 - Thông tin cá nhân
-
-![Profile](screenshots/32-mobile-profile.png)
-
-### Ảnh 33 - Giao diện kiểm tra QR
-
-![Camera](screenshots/33-mobile-staff-scan.png)
-
-### Ảnh 34 - Minh chứng chức năng xác thực vé
-
-![Check-in](screenshots/34-mobile-checkin-success.png)
-
-### Ảnh 35 - Postman Collection
-
-![Postman Collection](screenshots/35-postman-collection.png)
-
-Các ảnh Mobile được ghi nhận trong quá trình kiểm thử trên Expo. Ảnh mở camera hoặc giao diện xác thực không thay thế minh chứng quét QR thành công trên thiết bị thật.
+Không đưa node_modules, file .env,
+Token thật và thông tin xác thực lên GitHub.
 
 ---
 
-# PHẦN 12. SẢN PHẨM NỘP VÀ BẢO VỆ
+# PHẦN 09. KẾ HOẠCH THỰC HIỆN VÀ ĐÁNH GIÁ
 
-## 12.1. Liên kết sản phẩm
+## 9.1. Các giai đoạn thực hiện
 
-| Sản phẩm | Liên kết |
+| Giai đoạn | Nội dung | Kết quả |
+|---|---|---|
+| 1 | Phân tích đề tài | Xác định nghiệp vụ |
+| 2 | Thiết kế chức năng | Xác định vai trò và giao diện |
+| 3 | Thiết kế dữ liệu | Xây dựng schema MongoDB |
+| 4 | Xây dựng Backend | Express và MVC |
+| 5 | Xây dựng REST API | 17 endpoint |
+| 6 | Kiểm thử Postman | Kiểm tra API |
+| 7 | Xây dựng Website | Giao diện quản trị và khách hàng |
+| 8 | Xây dựng Mobile | React Native Expo |
+| 9 | Tích hợp QR | Vé điện tử và camera |
+| 10 | Triển khai MongoDB | MongoDB Atlas |
+| 11 | Triển khai Backend | Render HTTPS |
+| 12 | Build Android | APK bằng EAS |
+| 13 | Kiểm thử bảo mật | 401 và 403 |
+| 14 | Kiểm thử tích hợp | Đồng bộ hai chiều |
+| 15 | Hoàn thiện tài liệu | README và DOC |
+| 16 | Quay video demo | Bổ sung sau |
+
+## 9.2. Đối chiếu chuẩn đầu ra NodeJS
+
+| Yêu cầu | Kết quả thực hiện |
+|---|---|
+| MVC | Có Models, Views, Controllers, Routes |
+| Tối thiểu 3 collection nghiệp vụ | events, tickets, logs |
+| CRUD | Quản lý sự kiện |
+| Tìm kiếm và lọc | Giao diện danh sách sự kiện |
+| Tối thiểu 15 API | 17 REST API |
+| Xác thực | JWT |
+| Phân quyền | Admin, Staff, Customer |
+| Tối thiểu 5 trang chức năng | Các màn hình Website quản trị |
+| Responsive | Giao diện thích nghi màn hình |
+| Postman | Có collection import được |
+| HTTPS | Render |
+
+## 9.3. Đối chiếu chuẩn đầu ra React Native
+
+| Yêu cầu | Kết quả thực hiện |
+|---|---|
+| Tối thiểu 5 màn hình | Có nhiều màn hình chức năng |
+| Điều hướng | Điều hướng theo trạng thái màn hình |
+| Component | Có |
+| Props | Có |
+| State | Có |
+| Hooks | useState, useEffect, useRef |
+| Kết nối API | Fetch API |
+| Đăng nhập | JWT qua HTTPS |
+| Thao tác nghiệp vụ | Đăng ký, xem và hủy vé |
+| CRUD đầy đủ một phân hệ | Cần đối chiếu thêm yêu cầu cập nhật dữ liệu trên Mobile |
+| Trạng thái tải | ActivityIndicator |
+| Trạng thái rỗng và lỗi | Có xử lý thông báo; cần rà soát đầy đủ từng màn hình |
+| Tính năng thiết bị | Camera QR |
+| APK | Đã build thành công |
+| Đồng bộ dữ liệu | Đã kiểm thử hai chiều |
+
+## 9.4. Kết quả đạt được
+
+- Xây dựng Backend NodeJS.
+- Xây dựng Website quản trị.
+- Xây dựng ứng dụng React Native.
+- Xây dựng 17 REST API.
+- Quản lý dữ liệu bằng MongoDB.
+- Triển khai MongoDB Atlas.
+- Triển khai Render bằng HTTPS.
+- Xác thực JWT và phân quyền.
+- Quản lý sự kiện và hạng vé.
+- Đăng ký và hủy vé điện tử.
+- Kiểm tra vé và lưu nhật ký.
+- Thống kê doanh thu giả lập.
+- Build APK Android.
+- Kiểm thử xác thực và phân quyền.
+- Kiểm thử đồng bộ dữ liệu hai chiều.
+
+## 9.5. Hạn chế
+
+- Chưa tích hợp thanh toán thật.
+- Chưa hoàn thiện chức năng danh sách chờ.
+- Chưa hoàn thiện thông báo đẩy.
+- Chưa xác nhận cài đặt APK trên Android thật.
+- Chưa xác nhận quét QR bằng camera thiết bị thật.
+- Hộp thoại xác nhận còn hạn chế trên Expo Web.
+- Cần kiểm thử thêm truy cập đồng thời.
+- Cần rà soát tính nhất quán dữ liệu khi xảy ra lỗi.
+- Cần rà soát các cảnh báo bảo mật thư viện.
+- Cần đối chiếu đầy đủ yêu cầu CRUD trên Mobile.
+
+## 9.6. Hướng phát triển
+
+- Bổ sung thông báo sự kiện.
+- Hoàn thiện danh sách chờ.
+- Bổ sung kiểm thử tự động.
+- Tăng cường bảo mật.
+- Cải thiện khả năng phục hồi khi xảy ra lỗi.
+- Hoàn thiện kiểm thử trên thiết bị thật.
+- Tối ưu hiệu năng và trải nghiệm người dùng.
+
+---
+
+# PHỤ LỤC A. HÌNH ẢNH MINH CHỨNG
+
+## A.1. Kiểm thử 17 REST API
+
+### 01. API Health
+
+![Health](screenshots/01-api-health.png)
+
+### 02. Đăng ký
+
+![Register](screenshots/02-api-register.png)
+
+### 03. Đăng nhập
+
+![Login](screenshots/03-api-login.png)
+
+### 04. Danh sách sự kiện
+
+![Events](screenshots/04-api-events.png)
+
+### 05. Chi tiết sự kiện
+
+![Detail](screenshots/05-api-event-detail.png)
+
+### 06. Hạng vé
+
+![Ticket Types](screenshots/06-api-ticket-types.png)
+
+### 07. Tạo sự kiện
+
+![Create](screenshots/07-api-create-event.png)
+
+### 08. Cập nhật sự kiện
+
+![Update](screenshots/08-api-update-event.png)
+
+### 09. Cập nhật hạng vé
+
+![Update Types](screenshots/09-api-update-ticket-types.png)
+
+### 10. Đăng ký vé
+
+![Booking](screenshots/10-api-book-ticket.png)
+
+### 11. Danh sách vé
+
+![Tickets](screenshots/11-api-my-tickets.png)
+
+### 12. Hủy vé
+
+![Cancel](screenshots/12-api-cancel-ticket.png)
+
+### 13. Check-in
+
+![Checkin](screenshots/13-api-checkin.png)
+
+### 14. Lịch sử check-in
+
+![History](screenshots/14-api-checkin-history.png)
+
+### 15. Thống kê
+
+![Stats](screenshots/15-api-stats.png)
+
+### 16. Khách tham dự
+
+![Guests](screenshots/16-api-guests.png)
+
+### 17. Xóa sự kiện
+
+![Delete](screenshots/17-api-delete-event.png)
+
+## A.2. Cơ sở dữ liệu và triển khai
+
+### 18. MongoDB Local
+
+![MongoDB Local](screenshots/18-mongodb-local.png)
+
+### 19. MongoDB Atlas
+
+![Atlas](screenshots/19-mongodb-atlas.png)
+
+### 20. Kiểm tra kết nối Atlas
+
+![Atlas Health](screenshots/20-api-atlas-health.png)
+
+### 21. Render Deploy
+
+![Deploy](screenshots/21-render-deploy-success.png)
+
+### 22. Render Health
+
+![Render Health](screenshots/22-api-render-health.png)
+
+### 23. Website Dashboard
+
+![Dashboard](screenshots/23-website-render-dashboard.png)
+
+### 24. EAS Build
+
+![Build](screenshots/24-eas-build-success.png)
+
+## A.3. Ứng dụng Mobile
+
+### 25. Đăng nhập
+
+![Mobile Login](screenshots/25-mobile-login.png)
+
+### 26. Trang chủ
+
+![Home](screenshots/26-mobile-home.png)
+
+### 27. Chi tiết sự kiện
+
+![Event Detail](screenshots/27-mobile-event-detail.png)
+
+### 28. Đăng ký vé
+
+![Book Ticket](screenshots/28-mobile-book-ticket.png)
+
+### 29. Đăng ký thành công
+
+![Success](screenshots/29-mobile-booking-success.png)
+
+### 30. Danh sách vé và lịch sự kiện
+
+![Tickets](screenshots/30-mobile-my-tickets.png)
+
+### 31. Vé điện tử QR
+
+![QR](screenshots/31-mobile-ticket-qr.png)
+
+### 32. Thông tin cá nhân
+
+![Profile](screenshots/32-mobile-profile.png)
+
+### 33. Giao diện camera
+
+![Scanner](screenshots/33-mobile-staff-scan.png)
+
+### 34. Kết quả check-in
+
+![Checkin](screenshots/34-mobile-checkin-success.png)
+
+## A.4. Kiểm thử và đồng bộ
+
+### 35. Postman Collection
+
+![Postman](screenshots/35-postman-collection.png)
+
+### 36. Xác thực 401
+
+![Unauthorized](screenshots/36-api-unauthorized.png)
+
+### 37. Phân quyền 403
+
+![Forbidden](screenshots/37-api-forbidden.png)
+
+### 38. Website sang Mobile
+
+![Web Mobile](screenshots/38-sync-web-to-mobile.png)
+
+### 39. Mobile sang Website
+
+![Mobile Web](screenshots/39-sync-mobile-to-web.png)
+
+---
+
+# PHỤ LỤC B. LIÊN KẾT NỘP BÀI
+
+| Nội dung | Liên kết |
 |---|---|
 | GitHub | [FinalExam](https://github.com/dianh2456/FinalExam) |
 | Website | [EVENTPASS X](https://eventpass-x.onrender.com) |
 | REST API | [API](https://eventpass-x.onrender.com/api) |
-| Health | [API Health](https://eventpass-x.onrender.com/api/health) |
-| README | [README.md](README.md) |
-| Postman | [Collection](postman/EventPassX.postman_collection.json) |
+| API Health | [Health](https://eventpass-x.onrender.com/api/health) |
 | Expo | [Expo Project](https://expo.dev/accounts/duyanhdepzai/projects/eventpass-x) |
-| Android Build | [EAS Build](https://expo.dev/accounts/duyanhdepzai/projects/eventpass-x/builds/9f65909b-0267-49c2-9d00-9a35015903ae) |
-| APK | [Google Drive](https://drive.google.com/file/d/1slFQF_zuxJ6Mto5JjaGV0HEMz1BpUfIl/view) |
-| Video Demo | Bổ sung sau khi quay |
+| EAS Build | [Build Android](https://expo.dev/accounts/duyanhdepzai/projects/eventpass-x/builds/9f65909b-0267-49c2-9d00-9a35015903ae) |
+| APK | [EventPassX.apk](https://drive.google.com/file/d/1slFQF_zuxJ6Mto5JjaGV0HEMz1BpUfIl/view) |
+| Postman | [Collection](postman/EventPassX.postman_collection.json) |
+| README | [README.md](README.md) |
+| Video demo | Bổ sung sau |
 
-## 12.2. Trình tự bảo vệ trực tiếp
+## Tài khoản demo
 
-1. Giới thiệu sinh viên và chủ đề.
-2. Trình bày bài toán thực tế.
-3. Giới thiệu kiến trúc hệ thống.
-4. Giải thích các collection MongoDB.
-5. Đăng nhập Website bằng Admin.
-6. Trình diễn Dashboard.
-7. Thêm và cập nhật sự kiện.
-8. Trình diễn quản lý hạng vé.
-9. Đăng nhập ứng dụng Mobile.
-10. Xem danh sách và chi tiết sự kiện.
-11. Đăng ký nhận vé.
-12. Hiển thị mã QR.
-13. Xác thực vé.
-14. Kiểm tra dữ liệu trên Website.
-15. Trình diễn Postman.
-16. Giới thiệu MongoDB Atlas và Render.
-17. Giới thiệu APK.
-18. Giải thích mã nguồn.
-19. Thực hiện chỉnh sửa theo yêu cầu giảng viên.
+| Vai trò | Email |
+|---|---|
+| Admin | admin@eventpass.local |
+| Staff | staff@eventpass.local |
+| Customer | Đăng ký tài khoản mới |
 
-## 12.3. Nội dung cần giải thích khi bảo vệ
-
-- Mô hình MVC.
-- Vai trò của Route và Controller.
-- Cách Mongoose kết nối MongoDB.
-- Cách băm mật khẩu.
-- Cách JWT xác thực người dùng.
-- Cách phân quyền ADMIN, STAFF và CUSTOMER.
-- Cách tạo mã vé.
-- Cách kiểm tra sức chứa.
-- Cách ngăn sử dụng lại vé.
-- Cách Website và Mobile dùng chung API.
-- Cách React Native cập nhật state.
-- Cách camera nhận mã QR.
-- Cách triển khai Render.
-- Cách build APK bằng EAS.
+Mật khẩu demo được cung cấp riêng cho giảng viên.
 
 ---
 
-# PHẦN 13. ĐỐI CHIẾU TIÊU CHÍ ĐÁNH GIÁ
+# PHỤ LỤC C. TÀI LIỆU THAM KHẢO
 
-## 13.1. Học phần NodeJS
+- NodeJS: https://nodejs.org/
+- ExpressJS: https://expressjs.com/
+- MongoDB: https://www.mongodb.com/docs/
+- Mongoose: https://mongoosejs.com/docs/
+- React Native: https://reactnative.dev/
+- Expo: https://docs.expo.dev/
+- Expo EAS: https://docs.expo.dev/build/introduction/
+- Render: https://render.com/docs
+- Postman: https://learning.postman.com/
+- GitHub: https://docs.github.com/
 
-| Tiêu chí | Điểm tối đa | Minh chứng |
-|---|---:|---|
-| Kiến trúc MVC | 1.5 | Models, Views, Controllers, Routes |
-| MongoDB và nghiệp vụ | 2.0 | Events, Tickets, Logs |
-| REST API | 2.5 | 17 endpoint |
-| Website | 1.5 | Các khu vực chức năng quản trị |
-| Bảo mật và kiểm thử | 1.5 | JWT, bcryptjs, Postman |
-| Triển khai và tài liệu | 1.0 | Render, GitHub, README, DOC |
-| Tổng | 10.0 | |
-
-## 13.2. Học phần React Native
-
-| Tiêu chí | Điểm tối đa | Minh chứng |
-|---|---:|---|
-| Giao diện Mobile | 2.0 | Các màn hình chức năng |
-| Component, Props, State, Hooks | 2.0 | Mã nguồn App.js |
-| Điều hướng | 1.0 | Luồng màn hình |
-| Tích hợp REST API | 2.5 | Login, sự kiện, vé |
-| Tính năng thiết bị | 1.5 | Camera và QR |
-| Kiểm thử, APK, tài liệu | 1.0 | Expo EAS, APK |
-| Tổng | 10.0 | |
-
-Đây là thang điểm tham chiếu của tài liệu hướng dẫn, không phải điểm tự chấm hoặc điểm đã được giảng viên xác nhận.
-
-## 13.3. Checklist nghiệm thu
-
-- [x] Xây dựng Backend MVC.
-- [x] Sử dụng MongoDB.
-- [x] Có tối thiểu 3 collection nghiệp vụ.
-- [x] Có 17 REST API.
-- [x] Có xác thực JWT.
-- [x] Có phân quyền người dùng.
-- [x] Có giao diện Website.
-- [x] Có giao diện Mobile.
-- [x] Có đăng ký nhận vé.
-- [x] Có hiển thị mã QR.
-- [x] Có giao diện kiểm tra QR.
-- [x] Có MongoDB Atlas.
-- [x] Có Website HTTPS.
-- [x] Có Postman Collection.
-- [x] Build APK thành công.
-- [x] Có link tải APK.
-- [x] Có Repository FinalExam.
-- [x] Có README.md.
-- [x] Có DOC.md.
-- [ ] Kiểm tra đầy đủ 35 ảnh và tên file.
-- [ ] Kiểm thử toàn bộ API lỗi.
-- [ ] Kiểm thử đầy đủ đồng bộ dữ liệu hai chiều.
-- [ ] Đối chiếu tiêu chí CRUD đầy đủ trên Mobile.
-- [ ] Kiểm thử camera quét QR trên Android thật.
-- [ ] Cài đặt và chạy APK trên Android thật.
-- [ ] Kiểm tra bảo mật token và thông tin bí mật.
-- [ ] Chuẩn bị tài khoản demo.
-- [ ] Quay video demo.
-- [ ] Bảo vệ trực tiếp.
-
----
-
-# PHẦN 14. KẾT QUẢ VÀ HẠN CHẾ
-
-## 14.1. Kết quả đạt được
-
-Dự án đã xây dựng hệ thống quản lý sự kiện và vé điện tử trên Website và Mobile.
-
-Các kết quả chính:
-
-- Backend NodeJS và ExpressJS.
-- Tổ chức mã nguồn theo MVC.
-- Cơ sở dữ liệu MongoDB Atlas.
-- 17 REST API.
-- Xác thực và phân quyền.
-- Quản lý sự kiện và hạng vé.
-- Đăng ký nhận vé điện tử.
-- Hiển thị QR.
-- Xác thực vé qua API.
-- Thống kê Dashboard.
-- Triển khai Website trên Render.
-- Kiểm thử Mobile trên Expo.
-- Build APK Android.
-- Postman Collection.
-- Quản lý mã nguồn trên GitHub.
-
-## 14.2. Hạn chế
-
-- Chưa tích hợp thanh toán thật.
-- Chưa triển khai đầy đủ thông báo và danh sách chờ.
-- Chưa kiểm thử đầy đủ trên nhiều thiết bị Android.
-- Chưa xác nhận APK chạy trên thiết bị Android thật.
-- Chưa kiểm thử đầy đủ quét QR bằng camera thật.
-- Chưa có chức năng sửa vé độc lập trên Mobile.
-- Cần hoàn thiện kiểm thử lỗi và phân quyền.
-- Cần cải thiện tính nhất quán của thao tác nhiều collection.
-- Cần kiểm tra phương thức lưu token trên Mobile.
-- Render Free có thể khởi động chậm.
-- Một số thành phần Mobile còn tập trung trong App.js.
-
-## 14.3. Hướng phát triển
-
-- Tích hợp thanh toán trực tuyến.
-- Bổ sung thông báo sự kiện.
-- Hoàn thiện danh sách chờ.
-- Phát triển sơ đồ ghế.
-- Bổ sung báo cáo nâng cao.
-- Tách module Mobile rõ ràng hơn.
-- Tăng cường bảo mật.
-- Sử dụng transaction cho nghiệp vụ liên quan nhiều collection.
-- Kiểm thử trên nhiều thiết bị.
-- Cải thiện hiệu năng hệ thống.
-
----
-
-# PHẦN 15. TÀI LIỆU THAM KHẢO
-
-- Tài liệu yêu cầu dự án kết thúc môn của giảng viên.
-- Hướng dẫn chung dự án KTM.
-- Hướng dẫn chi tiết tham khảo - Pet Adoption.
-- NodeJS Documentation: https://nodejs.org/docs/
-- Express Documentation: https://expressjs.com/
-- MongoDB Documentation: https://www.mongodb.com/docs/
-- Mongoose Documentation: https://mongoosejs.com/docs/
-- React Native Documentation: https://reactnative.dev/docs/getting-started
-- Expo Documentation: https://docs.expo.dev/
-- Postman Documentation: https://learning.postman.com/
-- Render Documentation: https://render.com/docs
+Tài liệu hướng dẫn mẫu dự án cuối môn Pet Adoption
+được sử dụng để tham khảo cấu trúc phân tích,
+thiết kế nghiệp vụ và đánh giá sản phẩm.
 
 ---
 
 # KẾT LUẬN
 
-EVENTPASS X - LUXE REBEL là dự án kết thúc môn kết hợp kiến thức lập trình Backend NodeJS và lập trình ứng dụng di động React Native.
+EVENTPASS X – LUXE REBEL là dự án quản lý sự kiện
+và vé điện tử được xây dựng trên nền tảng Website
+và React Native Android.
 
-Thông qua dự án, sinh viên thực hành phân tích bài toán, thiết kế cơ sở dữ liệu, xây dựng REST API, xác thực người dùng, phân quyền, thiết kế giao diện, kiểm thử và triển khai hệ thống.
+Hệ thống sử dụng NodeJS, Express, MongoDB,
+REST API và xác thực JWT để xử lý nghiệp vụ tập trung.
 
-Website và Mobile sử dụng chung Backend và MongoDB Atlas, tạo nền tảng cho việc quản lý sự kiện và vé điện tử tập trung.
+Website hỗ trợ quản trị sự kiện, hạng vé,
+khách tham dự và thống kê.
 
-Dự án mang tính mô phỏng phục vụ học tập, không phát sinh giao dịch thanh toán thật.
+Mobile hỗ trợ khám phá sự kiện, đăng ký vé,
+ví điện tử, lịch sự kiện và giao diện camera QR.
 
-Sinh viên chịu trách nhiệm đọc, hiểu, kiểm thử và giải thích mã nguồn khi bảo vệ trực tiếp.
+Quá trình kiểm thử đã chứng minh dữ liệu được đồng bộ
+hai chiều giữa Website và Mobile thông qua REST API
+và MongoDB Atlas.
+
+Hệ thống đã được triển khai trực tuyến bằng Render
+và build APK bằng Expo EAS.
+
+Dự án giúp sinh viên vận dụng kiến thức lập trình
+Backend, thiết kế cơ sở dữ liệu, xây dựng REST API,
+phát triển ứng dụng đa nền tảng và triển khai phần mềm.
+
+Các hạn chế còn lại được ghi nhận để tiếp tục
+hoàn thiện và phục vụ quá trình bảo vệ dự án.
 
 ---
 
-# SINH VIÊN THỰC HIỆN
+**Sinh viên thực hiện: Nguyễn Lê Duy Anh**
 
-**NGUYỄN LÊ DUY ANH**
+**EVENTPASS X — LUXE REBEL**
 
-**CD-CNTT18A03**
+**LIVE DIFFERENTLY.**
 
-**CHỦ ĐỀ 33 - EVENT TICKET**
-
-# EVENTPASS X — LUXE REBEL
-
-> THE ART OF BEING DIFFERENT.
-
-> BREAK THE RULES. BE YOUR OWN ICON.
-
-> NO LABEL. NO LIMIT. NO RULES.
-
----
-
-© 2026 EVENTPASS X - Dự án phục vụ mục đích học tập.   
+**© 2026 – Dự án kết thúc môn NodeJS và React Native.**
