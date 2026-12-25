@@ -2303,4 +2303,4 @@ Sinh viên chịu trách nhiệm đọc, hiểu, kiểm thử và giải thích 
 
 ---
 
-© 2026 EVENTPASS X - Dự án phục vụ mục đích học tập.
+© 2026 EVENTPASS X - Dự án phục vụ mục đích học tập.   
