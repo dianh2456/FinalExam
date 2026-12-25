@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "EVENTPASS X",
+    "slug": "eventpass-x",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "scheme": "eventpassx",
+    "userInterfaceStyle": "dark",
+    "android": {
+      "package": "vn.eventpassx.luxerebel",
+      "versionCode": 1,
+      "permissions": [
+        "android.permission.CAMERA",
+        "android.permission.RECORD_AUDIO"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "Cho phép EVENTPASS X quét mã QR."
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "4419ffe0-1b6b-4998-a019-d5fdc2fd5cb8"
+      }
+    },
+    "owner": "duyanhdepzai"
+  }
+}

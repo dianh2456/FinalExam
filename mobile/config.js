@@ -1,0 +1,1 @@
+export const API = 'https://eventpass-x.onrender.com/api';
